@@ -29,7 +29,8 @@
    - اختیاری: `OPENAI_API_KEY`
 5. در Actions گردش‌کار `Deploy Telegram Serverless Hub` را با `Run workflow` اجرا کن. ابتدا تست‌ها اجرا می‌شوند، سپس schema پایگاه داده اعمال و Worker منتشر می‌شود.
 6. آدرس Worker از خروجی مرحله Deploy مشخص می‌شود و معمولاً به شکل `https://ehsan-telegram-hub.<subdomain>.workers.dev` است.
-7. برای هر ربات یک بار Webhook تنظیم کن. از آدرس واقعی Worker استفاده کن و توکن‌ها و secretها را در محیط امن خودت قرار بده؛ آن‌ها را در چت یا فایل GitHub ننویس:
+7. مقدار آدرس واقعی Worker را با نام Secret به نام `WORKER_BASE_URL` در همان مخزن GitHub ذخیره کن.
+8. دوباره گردش‌کار `Deploy Telegram Serverless Hub` را اجرا کن؛ مرحله آخر به‌صورت خودکار Webhook هر چهار ربات را ثبت می‌کند. اگر نمی‌خواهی از این مرحله خودکار استفاده کنی، می‌توانی Webhookها را دستی تنظیم کنی. توکن‌ها و secretها را در چت یا فایل GitHub ننویس:
 
 ```bash
 curl -X POST "https://api.telegram.org/bot${ROBERT_BOT_TOKEN}/setWebhook" \
