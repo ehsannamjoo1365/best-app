@@ -113,3 +113,49 @@ test("group welcome message is sent for new members", async () => {
     assert.match(body.text, /خوش آمدید Test/);
   } finally { globalThis.fetch = originalFetch; }
 });
+
+test("Robot 02 lets the owner register a group destination", async () => {
+  const originalFetch = globalThis.fetch;
+  let body;
+  globalThis.fetch = async (_url, init) => { body = JSON.parse(init.body); return Response.json({ ok: true, result: {} }); };
+  try {
+    const response = await worker.fetch(updateRequest("robot02", "secret-robot02", {
+      update_id: 404,
+      message: { text: "/register_here", chat: { id: -1002, type: "supergroup", title: "Test group" }, message_id: 7, from: { id: 123456789 } }
+    }), env());
+    assert.equal(response.status, 200);
+    assert.match(body.text, /به فهرست مقصدهای اعلان اضافه شد/);
+  } finally { globalThis.fetch = originalFetch; }
+});
+
+test("Market /preview formats a report and sends it as HTML", async () => {
+  const originalFetch = globalThis.fetch;
+  const telegramMessages = [];
+  globalThis.fetch = async (url, init = {}) => {
+    const target = String(url);
+    if (target.includes("api.telegram.org")) {
+      telegramMessages.push(JSON.parse(init.body));
+      return Response.json({ ok: true, result: {} });
+    }
+    if (target.includes("api.coingecko.com")) {
+      return Response.json([{ id: "bitcoin", current_price: 65000, price_change_percentage_24h: 1.25 }]);
+    }
+    if (target.includes("alternative.me")) {
+      return Response.json({ data: [{ value: "50", value_classification: "Neutral" }] });
+    }
+    if (target.includes("query1.finance.yahoo.com")) {
+      return Response.json({ chart: { result: [{ indicators: { quote: [{ close: [100, 101] }] } }] } });
+    }
+    throw new Error("Unexpected external request");
+  };
+  try {
+    const response = await worker.fetch(updateRequest("market", "secret-market", {
+      update_id: 505,
+      message: { text: "/preview", chat: { id: 123456789, type: "private" }, message_id: 8, from: { id: 123456789 } }
+    }), env());
+    assert.equal(response.status, 200);
+    assert.equal(telegramMessages.length, 2);
+    assert.match(telegramMessages[1].text, /گزارش بازار AIVerse/);
+    assert.equal(telegramMessages[1].parse_mode, "HTML");
+  } finally { globalThis.fetch = originalFetch; }
+});
