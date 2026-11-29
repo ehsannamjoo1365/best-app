@@ -3,6 +3,7 @@ import logging
 import html
 import os
 import sqlite3
+from contextlib import contextmanager
 from datetime import datetime
 from zoneinfo import ZoneInfo
 
@@ -27,11 +28,9 @@ DB_PATH = os.getenv("DATABASE_PATH", "data/marketbot.sqlite3")
 OPENAI_API_KEY = os.getenv("OPENAI_API_KEY", "").strip()
 OPENAI_MODEL = os.getenv("OPENAI_MODEL", "gpt-4o-mini")
 
-if not BOT_TOKEN or OWNER_ID <= 0:
-    raise RuntimeError("Set BOT_TOKEN and OWNER_ID in the environment before starting.")
-
+# Credentials are validated in main(), keeping module imports safe for tests.
 os.makedirs(os.path.dirname(DB_PATH) or ".", exist_ok=True)
-bot = Bot(BOT_TOKEN)
+bot: Bot | None = None
 dp = Dispatcher()
 scheduler = AsyncIOScheduler(timezone=ZoneInfo(TIMEZONE))
 
@@ -52,13 +51,21 @@ INDICES = {
     "DX-Y.NYB": "US Dollar Index",
 }
 
+@contextmanager
 def db():
     con = sqlite3.connect(DB_PATH)
-    con.execute("""CREATE TABLE IF NOT EXISTS destinations (
-        chat_id INTEGER PRIMARY KEY, title TEXT NOT NULL, kind TEXT NOT NULL,
-        added_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP)""")
-    con.commit()
-    return con
+    try:
+        con.execute("""CREATE TABLE IF NOT EXISTS destinations (
+            chat_id INTEGER PRIMARY KEY, title TEXT NOT NULL, kind TEXT NOT NULL,
+            added_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP)""")
+        con.commit()
+        yield con
+        con.commit()
+    except Exception:
+        con.rollback()
+        raise
+    finally:
+        con.close()
 
 def is_owner(message: Message) -> bool:
     return bool(message.from_user and message.from_user.id == OWNER_ID)
@@ -96,7 +103,7 @@ async def market_snapshot() -> dict:
 
         lines = []
         for coin in coins:
-            name = COINS.get(coin.get("id"), coin.get("name", "Asset"))
+            name = html.escape(str(COINS.get(coin.get("id"), coin.get("name", "Asset"))))
             price = coin.get("current_price")
             change = coin.get("price_change_percentage_24h")
             if price is None:
@@ -166,17 +173,21 @@ async def broadcast():
     targets = destinations()
     if not targets:
         log.info("No registered destinations; skipping broadcast.")
-        return
+        return 0, 0, 0
     try:
         report = await build_report()
     except Exception:
         log.exception("Could not build market report")
-        return
+        return 0, len(targets), len(targets)
+    sent = failed = 0
     for chat_id, title, kind in targets:
         try:
             await bot.send_message(chat_id, report, parse_mode="HTML", disable_web_page_preview=True)
-        except Exception as exc:
-            log.error("Send failed to %s (%s): %s", title, chat_id, exc)
+            sent += 1
+        except Exception:
+            failed += 1
+            log.exception("Send failed to destination %s (%s)", title, chat_id)
+    return sent, failed, len(targets)
 
 @dp.message(CommandStart())
 async def start(message: Message):
@@ -242,7 +253,7 @@ async def list_destinations(message: Message):
     if not is_owner(message):
         return
     rows = destinations()
-    text = "\n".join(f"• {title} ({kind}) — <code>{chat_id}</code>" for chat_id,title,kind in rows)
+    text = "\n".join(f"• {html.escape(str(title))} ({html.escape(str(kind))}) — <code>{chat_id}</code>" for chat_id,title,kind in rows)
     await message.answer(text or "هنوز مقصدی ثبت نشده است.", parse_mode="HTML")
 
 @dp.message(Command("preview"))
@@ -250,15 +261,23 @@ async def preview(message: Message):
     if not is_owner(message):
         return
     await message.answer("در حال دریافت داده‌های بازار...")
-    await message.answer(await build_report(), parse_mode="HTML", disable_web_page_preview=True)
+    try:
+        report = await build_report()
+    except Exception:
+        log.exception("Preview report generation failed")
+        await message.answer("دریافت داده‌های گزارش فعلاً ناموفق بود. خطا در گزارش سرور ثبت شد؛ کمی بعد دوباره تلاش کن.")
+        return
+    await message.answer(report, parse_mode="HTML", disable_web_page_preview=True)
 
 @dp.message(Command("sendnow"))
 async def send_now(message: Message):
     if not is_owner(message):
         return
-    await message.answer("ارسال گزارش به مقصدهای ثبت‌شده آغاز شد.")
-    await broadcast()
-    await message.answer("ارسال به مقصدهای ثبت‌شده پایان یافت؛ خطاهای احتمالی در گزارش سرور ثبت می‌شوند.")
+    sent, failed, total = await broadcast()
+    if total == 0:
+        await message.answer("هنوز هیچ مقصدی ثبت نشده است. ابتدا گروه یا کانال را ثبت کن.")
+    else:
+        await message.answer(f"نتیجه ارسال گزارش: موفق {sent}، ناموفق {failed}، کل مقصدها {total}.")
 
 @dp.message(Command("help"))
 async def help_command(message: Message):
@@ -280,12 +299,20 @@ async def on_startup():
     log.info("Scheduler started: %s and %s (%s)", MORNING_TIME, EVENING_TIME, TIMEZONE)
 
 async def main():
-    await on_startup()
+    global bot
+    if not BOT_TOKEN:
+        raise RuntimeError("Set BOT_TOKEN in the environment before starting.")
+    if OWNER_ID <= 0:
+        raise RuntimeError("Set OWNER_ID to a positive numeric Telegram user ID before starting.")
+    bot = Bot(BOT_TOKEN)
     try:
+        await on_startup()
         await dp.start_polling(bot)
     finally:
-        scheduler.shutdown(wait=False)
-        await bot.session.close()
+        if scheduler.running:
+            scheduler.shutdown(wait=False)
+        if bot is not None:
+            await bot.session.close()
 
 if __name__ == "__main__":
     asyncio.run(main())
