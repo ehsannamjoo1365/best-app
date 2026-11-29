@@ -9,7 +9,7 @@
     {
       "binding": "DB",
       "database_name": "telegram-hub-db",
-      "database_id": "REPLACE_WITH_D1_DATABASE_ID"
+      "database_id": "cbf0ba22-bf1d-43db-abf3-63b06abd43f0"
     }
   ],
   "triggers": {
