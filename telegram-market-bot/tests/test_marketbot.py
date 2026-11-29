@@ -32,6 +32,14 @@ class MarketBotTests(unittest.TestCase):
         finally:
             market.OWNER_ID = old_owner
 
+    def test_schedule_clock_validation(self):
+        self.assertEqual(market.parse_clock("09:00"), (9, 0))
+        self.assertEqual(market.parse_clock("20:45"), (20, 45))
+        for invalid in ("24:00", "12:60", "9", "09:00:00", "abc"):
+            with self.subTest(invalid=invalid):
+                with self.assertRaises(RuntimeError):
+                    market.parse_clock(invalid)
+
     def test_destination_database_round_trip_and_remove(self):
         market.save_destination(-100123, "Test group", "group")
         self.assertEqual(market.destinations(), [(-100123, "Test group", "group")])
