@@ -20,7 +20,8 @@ logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(mess
 log = logging.getLogger("market-bot")
 
 BOT_TOKEN = os.getenv("BOT_TOKEN", "").strip()
-OWNER_ID = int(os.getenv("OWNER_ID", "0"))
+OWNER_ID_RAW = os.getenv("OWNER_ID", "").strip()
+OWNER_ID = int(OWNER_ID_RAW) if OWNER_ID_RAW.isdigit() else 0
 TIMEZONE = os.getenv("TIMEZONE", "Asia/Tehran")
 MORNING_TIME = os.getenv("MORNING_TIME", "09:00")
 EVENING_TIME = os.getenv("EVENING_TIME", "20:00")
@@ -143,15 +144,19 @@ async def ai_commentary(snapshot: dict) -> str:
         "هیچ پیش‌بینی قطعی، توصیه خرید/فروش یا تضمین سود نده. داده ناموجود را حدس نزن. "
         f"داده‌ها: {snapshot}"
     )
-    async with httpx.AsyncClient(timeout=25) as client:
-        response = await client.post(
-            "https://api.openai.com/v1/chat/completions",
-            headers={"Authorization": f"Bearer {OPENAI_API_KEY}"},
-            json={"model": OPENAI_MODEL, "messages":[{"role":"user","content":prompt}],
-                  "temperature":0.2, "max_tokens":220}
-        )
-        response.raise_for_status()
-        return response.json()["choices"][0]["message"]["content"].strip()
+    try:
+        async with httpx.AsyncClient(timeout=25) as client:
+            response = await client.post(
+                "https://api.openai.com/v1/chat/completions",
+                headers={"Authorization": f"Bearer {OPENAI_API_KEY}"},
+                json={"model": OPENAI_MODEL, "messages":[{"role":"user","content":prompt}],
+                      "temperature":0.2, "max_tokens":220}
+            )
+            response.raise_for_status()
+            return response.json()["choices"][0]["message"]["content"].strip()
+    except Exception:
+        log.exception("AI commentary unavailable; using the built-in neutral fallback.")
+        return "تحلیل خودکار: تغییرات ۲۴ساعته را در کنار روند چندروزه و شرایط کلان بررسی کنید؛ درصد تغییر به‌تنهایی سیگنال خرید یا فروش نیست."
 
 async def build_report() -> str:
     snap = await market_snapshot()
@@ -290,9 +295,22 @@ async def help_command(message: Message):
         "/removechat CHAT_ID — حذف مقصد (مالک)"
     )
 
+def parse_clock(value: str) -> tuple[int, int]:
+    try:
+        parts = value.split(":")
+        if len(parts) != 2:
+            raise ValueError
+        hour, minute = (int(part) for part in parts)
+        if not (0 <= hour <= 23 and 0 <= minute <= 59):
+            raise ValueError
+        return hour, minute
+    except (TypeError, ValueError):
+        raise RuntimeError(f"Invalid schedule time {value!r}; use 24-hour HH:MM format.") from None
+
+
 async def on_startup():
     for clock, job_id in ((MORNING_TIME, "morning"), (EVENING_TIME, "evening")):
-        hour, minute = map(int, clock.split(":"))
+        hour, minute = parse_clock(clock)
         scheduler.add_job(broadcast, CronTrigger(hour=hour, minute=minute, timezone=ZoneInfo(TIMEZONE)),
                           id=job_id, replace_existing=True, max_instances=1, coalesce=True)
     scheduler.start()
