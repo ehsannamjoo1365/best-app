@@ -35,7 +35,7 @@ self.addEventListener('fetch', (event) => {
   if (request.mode === 'navigate') return;
   if (url.pathname.endsWith('.php') || url.search) return;
 
-  const isStaticAsset = /\\.(css|js|json|svg|png|webp|woff2?)$/i.test(url.pathname);
+  const isStaticAsset = /\.(css|js|json|svg|png|webp|woff2?)$/i.test(url.pathname);
   if (!isStaticAsset) return;
 
   event.respondWith(
