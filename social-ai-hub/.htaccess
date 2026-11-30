@@ -1,0 +1,14 @@
+Options -Indexes
+DirectoryIndex index.php
+
+<IfModule mod_authz_core.c>
+  <FilesMatch "^(\.env|composer\.(json|lock)|schema\.sql|README(\.txt|\.md)?)$">
+    Require all denied
+  </FilesMatch>
+</IfModule>
+
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteRule ^(app|config|database|storage)(/|$) - [F,L,NC]
+  RewriteRule (^|/)\. - [F,L]
+</IfModule>
