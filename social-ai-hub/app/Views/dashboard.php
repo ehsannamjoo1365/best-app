@@ -14,7 +14,15 @@
 <main class="main">
 <header class="topbar"><div><small>فضای کاری</small><strong><?= e($user['name']) ?></strong></div><button id="themeToggle" class="secondary" type="button">تغییر پوسته</button></header>
 <section class="welcome"><span>پنل مدیریت یکپارچه</span><h1>سلام <?= e($user['name']) ?> 👋</h1><p>فضای کاری تو برای مدیریت هوشمند شبکه‌های اجتماعی آماده است.</p></section>
-<section class="stats"><article><small>حساب‌های ثبت‌شده</small><strong><?= $accounts ?></strong></article><article><small>محتوا و پست‌ها</small><strong><?= $posts ?></strong></article><article><small>دستیار هوشمند</small><strong>نیازمند تنظیم API</strong></article></section>
+<section class="stats">
+<?php if ($statsAvailable): ?>
+<article><small>حساب‌های ثبت‌شده</small><strong><?= $accounts ?></strong></article><article><small>محتوا و پست‌ها</small><strong><?= $posts ?></strong></article>
+<?php else: ?>
+<article><small>حساب‌های ثبت‌شده</small><strong>نامشخص</strong></article><article><small>محتوا و پست‌ها</small><strong>نامشخص</strong></article>
+<p role="status">دریافت آمار از پایگاه داده ناموفق بود. لطفاً بعداً دوباره تلاش کنید.</p>
+<?php endif; ?>
+<article><small>دستیار هوشمند</small><strong>نیازمند تنظیم API</strong></article>
+</section>
 <section class="panel" id="accounts"><h2>حساب‌های اجتماعی</h2><p>اتصال هر شبکه به API رسمی و مجوز همان پلتفرم نیاز دارد. در نسخه فعلی اتصال واقعی انجام نشده است.</p><div class="platforms"><span>Instagram</span><span>Telegram</span><span>YouTube</span><span>WhatsApp</span><span>TikTok</span><span>Facebook</span><span>X</span><span>LinkedIn</span><span>Rubika</span><span>Eitaa</span></div></section>
 <section class="panel" id="content"><h2>مدیریت محتوا</h2><p>ساختار ذخیره‌سازی پست‌ها آماده است؛ فرم ایجاد، تقویم زمان‌بندی و انتشار خودکار هنوز پیاده‌سازی نشده‌اند.</p></section>
 <footer>Social AI Hub · نسخه پایه · محیط MVP</footer>
