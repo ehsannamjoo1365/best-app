@@ -1,0 +1,25 @@
+name: Social AI Hub checks
+on:
+  push:
+    paths:
+      - 'social-ai-hub/**'
+      - '.github/workflows/social-ai-hub-checks.yml'
+  pull_request:
+    paths:
+      - 'social-ai-hub/**'
+      - '.github/workflows/social-ai-hub-checks.yml'
+jobs:
+  php-lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.4'
+      - name: Check PHP syntax
+        run: |
+          find social-ai-hub -type f -name '*.php' -print0 | xargs -0 -n1 php -l
+      - name: Validate JSON files
+        run: |
+          php -r 'json_decode(file_get_contents("social-ai-hub/manifest.json"), true, 512, JSON_THROW_ON_ERROR); echo "manifest.json OK
+";'
