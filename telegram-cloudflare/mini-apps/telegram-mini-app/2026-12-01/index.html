@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="fa" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Telegram Skill Sprint</title>
+<style>
+:root{--bg:#f0f7ff;--ink:#182c42;--blue:#2769a8;--mint:#4abf9d}*{box-sizing:border-box}body{margin:0;padding:24px;background:var(--bg);color:var(--ink);font:16px Tahoma,Arial,sans-serif}main{max-width:760px;margin:auto}.card{background:white;border:1px solid #d0e1f1;border-radius:18px;padding:20px;margin:14px 0}.tag{display:inline-block;background:#e4f5ef;color:#12694e;padding:6px 12px;border-radius:20px}.question{border-top:1px solid #d8e4ef;padding:14px 0}button{background:var(--blue);color:white;border:0;padding:12px 18px;border-radius:10px;font:inherit;cursor:pointer}.option{display:block;margin:9px 0}.muted{color:#5b7084}
+</style></head><body><main><h1>Telegram Mini App · Skill Sprint</h1><p class="muted">یک درس کوتاه، سه پرسش، یک مرور سریع</p>
+<div class="card"><span class="tag">نمونه آموزشی · ۱۶+</span><p>این نمونه مستقل از Telegram Hub است و هنوز Telegram WebApp SDK، backend یا احراز هویت تلگرام ندارد. پاسخ‌ها فقط در همین صفحه بررسی می‌شوند.</p></div>
+<section class="card"><h2>درس امروز: تشخیص لینک مشکوک</h2><p>پیش از بازکردن لینک، نام دامنه را حرف‌به‌حرف بررسی کنید. دامنه‌های شبیه‌سازی‌شده با یک حرف متفاوت، زیردامنه‌های فریبنده و لینک‌های کوتاه‌شده می‌توانند مقصد واقعی را پنهان کنند. هیچ‌وقت عبارت بازیابی یا رمز را در صفحه‌ای که از پیام ناشناس باز شده وارد نکنید.</p></section>
+<section class="card"><h2>آزمون کوتاه</h2><form id="quiz">
+<div class="question"><b>۱) کدام مورد امن‌تر است؟</b><label class="option"><input type="radio" name="q1" value="a"> بررسی دامنه کامل قبل از کلیک</label><label class="option"><input type="radio" name="q1" value="b"> اعتماد به لوگوی صفحه</label></div>
+<div class="question"><b>۲) لینک کوتاه‌شده را چگونه بررسی می‌کنید؟</b><label class="option"><input type="radio" name="q2" value="a"> فوراً باز می‌کنم</label><label class="option"><input type="radio" name="q2" value="b"> مقصد نهایی را با ابزار معتبر بررسی می‌کنم</label></div>
+<div class="question"><b>۳) آیا عبارت بازیابی را باید در صفحه ورود ناشناس وارد کرد؟</b><label class="option"><input type="radio" name="q3" value="a"> خیر</label><label class="option"><input type="radio" name="q3" value="b"> اگر صفحه لوگو داشت، بله</label></div>
+<button type="submit">بررسی پاسخ‌ها</button></form><p id="result" aria-live="polite"></p></section>
+</main><script>
+document.getElementById("quiz").addEventListener("submit",e=>{e.preventDefault();const data=new FormData(e.currentTarget);const answers={q1:"a",q2:"b",q3:"a"};let score=0;Object.keys(answers).forEach(k=>{if(data.get(k)===answers[k])score++});document.getElementById("result").textContent="نتیجه: "+score+" از ۳ پاسخ درست. این امتیاز فقط در همین صفحه محاسبه شد."});
+</script></body></html>
