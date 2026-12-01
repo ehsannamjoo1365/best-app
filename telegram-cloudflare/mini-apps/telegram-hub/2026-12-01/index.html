@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="fa" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Telegram Hub Setup & Health Desk</title>
+<style>
+:root{--bg:#171d2b;--panel:#26354d;--accent:#f48120;--text:#f5f7fb}*{box-sizing:border-box}body{margin:0;padding:24px;background:var(--bg);color:var(--text);font:16px Tahoma,Arial,sans-serif}main{max-width:920px;margin:auto}.panel{background:var(--panel);border:1px solid #46556b;border-radius:18px;padding:18px;margin:14px 0}.bot{border-bottom:1px solid #53627a;padding:14px 0}.checks{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:8px}label{display:flex;gap:8px;align-items:center}input{accent-color:var(--accent);width:18px;height:18px}button{background:var(--accent);color:#21180f;border:0;padding:12px 16px;border-radius:10px;font:inherit;font-weight:bold;cursor:pointer}.muted{color:#c1cada}code{direction:ltr;display:inline-block;color:#ffe0c3}
+</style></head><body><main><h1>Telegram Hub · Setup & Health Desk</h1><p class="muted">چک‌لیست امن راه‌اندازی چهار ربات در Cloudflare Workers + D1</p>
+<div class="panel"><b>فقط نام متغیرها؛ نه مقدار secretها</b><p>این نمونه به Worker متصل نیست، هیچ درخواست شبکه‌ای نمی‌فرستد، وضعیت production را تأیید نمی‌کند و هیچ secret/tokenی از شما نمی‌خواهد.</p></div>
+<section class="panel"><h2>چک‌لیست محلی</h2><div id="bots"></div><p id="progress" aria-live="polite">۰ مورد تکمیل شده</p><button id="reset">بازنشانی چک‌لیست</button></section>
+<section class="panel"><h2>نام متغیرهای موردنیاز</h2><div class="checks" id="vars"></div><p class="muted">مقدارها را در این صفحه وارد نکنید. فقط در بخش Secrets امن مخزن/Cloudflare تنظیم شوند.</p></section>
+</main><script>
+const bots=[["Robert","ROBERT_BOT_TOKEN","ROBERT_WEBHOOK_SECRET"],["Group","GROUP_BOT_TOKEN","GROUP_WEBHOOK_SECRET"],["Robot02","ROBOT02_BOT_TOKEN","ROBOT02_WEBHOOK_SECRET"],["Market","MARKET_BOT_TOKEN","MARKET_WEBHOOK_SECRET"]];
+const checks=["بررسی شناسه D1 در wrangler.jsonc","ثبت نام متغیرها در مخزن GitHub Secrets","بررسی مسیر webhook هر ربات","اجرای تست‌های Worker","اجرای GET /health پس از استقرار","تأیید پاسخ ok از Telegram"];
+const $=id=>document.getElementById(id);const all=[];
+function render(){const root=$("bots");root.replaceChildren();bots.forEach(b=>{const section=document.createElement("div");section.className="bot";const h=document.createElement("h3");h.textContent=b[0];const p=document.createElement("p");p.textContent=b[1]+" · "+b[2];section.append(h,p);root.append(section)});$("vars").replaceChildren();checks.forEach((c,i)=>{const l=document.createElement("label");const input=document.createElement("input");input.type="checkbox";input.checked=!!all[i];input.addEventListener("change",()=>{all[i]=input.checked;update()});const span=document.createElement("span");span.textContent=c;l.append(input,span);$("vars").append(l)});update()}
+function update(){$("progress").textContent=all.filter(Boolean).length+" از "+checks.length+" مورد تکمیل شده · چک‌لیست محلی، نه تأیید سلامت"}
+$("reset").addEventListener("click",()=>{all.fill(false);render()});render();
+</script></body></html>
