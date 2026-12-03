@@ -1,0 +1,32 @@
+{
+  "schema_version": 1,
+  "product_scope": "telegram-cloudflare/mini-apps/telegram-mini-app",
+  "queue_status": "empty",
+  "production_publishing_enabled": false,
+  "last_reviewed_at": "2026-12-03T08:52:35+03:30",
+  "policy_gate": {
+    "adult_project": "stopped",
+    "reason": "No verified legal and Telegram-policy clearance for target jurisdictions; no verified age-assurance, consent, rights, moderation, reporting, or takedown evidence.",
+    "explicit_media_allowed_in_queue": false
+  },
+  "required_item_fields": [
+    "file_id",
+    "path",
+    "title",
+    "language",
+    "subtitle",
+    "duration_seconds",
+    "category",
+    "rights_status",
+    "participant_consent_status",
+    "age_verification_status",
+    "ready_at",
+    "scheduled_publish_at",
+    "review_status"
+  ],
+  "scheduling_policy": "Only use a documented content calendar or a publication time explicitly supplied by the user. Never infer or invent a schedule.",
+  "duplicate_policy": "Deduplicate by immutable file identifier and content checksum before scheduling.",
+  "sequence_policy": "Preserve explicit episode order and declared dependencies; do not infer missing sequence data.",
+  "publication_policy": "A queue entry or Git commit is not a live publication. Production publishing remains disabled until independent product, legal, security, and platform checks pass.",
+  "items": []
+}
