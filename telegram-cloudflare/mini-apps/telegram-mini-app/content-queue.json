@@ -3,7 +3,7 @@
   "product_scope": "telegram-cloudflare/mini-apps/telegram-mini-app",
   "queue_status": "empty",
   "production_publishing_enabled": false,
-  "last_reviewed_at": "2026-12-03T08:52:35+03:30",
+  "last_reviewed_at": "2026-12-05T08:12:44+03:30",
   "policy_gate": {
     "adult_project": "stopped",
     "reason": "No verified legal and Telegram-policy clearance for target jurisdictions; no verified age-assurance, consent, rights, moderation, reporting, or takedown evidence.",
