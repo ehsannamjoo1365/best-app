@@ -5,6 +5,13 @@
   "compatibility_date": "2026-11-29",
   "workers_dev": true,
   "observability": { "enabled": true },
+  "ratelimits": [
+    {
+      "name": "WEBHOOK_RATE_LIMITER",
+      "namespace_id": "71261207",
+      "simple": { "limit": 60, "period": 60 }
+    }
+  ],
   "d1_databases": [
     {
       "binding": "DB",
