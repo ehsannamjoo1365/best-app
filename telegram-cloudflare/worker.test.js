@@ -44,7 +44,8 @@ const env = () => ({
   ROBERT_BOT_TOKEN: "test-robert-token", GROUP_BOT_TOKEN: "test-group-token",
   ROBOT02_BOT_TOKEN: "test-robot02-token", MARKET_BOT_TOKEN: "test-market-token",
   ROBERT_WEBHOOK_SECRET: "secret-robert", GROUP_WEBHOOK_SECRET: "secret-group",
-  ROBOT02_WEBHOOK_SECRET: "secret-robot02", MARKET_WEBHOOK_SECRET: "secret-market"
+  ROBOT02_WEBHOOK_SECRET: "secret-robot02", MARKET_WEBHOOK_SECRET: "secret-market",
+  WEBHOOK_RATE_LIMITER: { async limit() { return { success: true }; } }
 });
 
 const updateRequest = (bot, secret, update) => new Request(`https://worker.test/webhook/${bot}`, {
@@ -158,4 +159,26 @@ test("Market /preview formats a report and sends it as HTML", async () => {
     assert.match(telegramMessages[1].text, /گزارش بازار AIVerse/);
     assert.equal(telegramMessages[1].parse_mode, "HTML");
   } finally { globalThis.fetch = originalFetch; }
+});
+
+
+test("webhook rate limiter keys by bot and chat and returns 429 when limited", async () => {
+  const e = env();
+  let receivedKey;
+  e.WEBHOOK_RATE_LIMITER.limit = async ({ key }) => { receivedKey = key; return { success: false }; };
+  const response = await worker.fetch(updateRequest("robert", "secret-robert", {
+    update_id: 606, message: { text: "/start", chat: { id: 9876, type: "private" }, message_id: 1 }
+  }), e);
+  assert.equal(receivedKey, "robert:9876");
+  assert.equal(response.status, 429);
+  assert.equal(response.headers.get("retry-after"), "60");
+});
+
+test("webhook fails closed when the rate limiter binding is unavailable", async () => {
+  const e = env();
+  e.WEBHOOK_RATE_LIMITER.limit = async () => { throw new Error("binding unavailable"); };
+  const response = await worker.fetch(updateRequest("group", "secret-group", {
+    update_id: 607, message: { text: "/start", chat: { id: -1007, type: "supergroup" }, message_id: 1 }
+  }), e);
+  assert.equal(response.status, 503);
 });
