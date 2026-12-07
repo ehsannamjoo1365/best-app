@@ -53,6 +53,8 @@ curl -X POST "https://api.telegram.org/bot${ROBERT_BOT_TOKEN}/setWebhook" \
 
 - توکن‌ها و webhook secretها فقط در Cloudflare Worker Secrets ذخیره می‌شوند؛ هرگز آن‌ها را در GitHub، issue یا چت قرار نده.
 - Webhook با هدر `X-Telegram-Bot-Api-Secret-Token` اعتبارسنجی می‌شود.
+- هر Webhook پس از اعتبارسنجی Secret، با binding به نام `WEBHOOK_RATE_LIMITER` بر اساس ترکیب ربات و شناسه گفتگو محدود می‌شود: ۶۰ Update در ۶۰ ثانیه. در صورت عبور، پاسخ 429 با `Retry-After: 60` داده می‌شود؛ اگر binding در دسترس نباشد، درخواست با 503 متوقف می‌شود.
+- محدودیت Cloudflare تقریبی و مستقل در هر موقعیت جغرافیایی است و سقف سخت سراسری محسوب نمی‌شود. `namespace_id` برابر `71261207` باید در حساب Cloudflare برای این پروژه یکتا بماند؛ پیش از Deploy، نبود تداخل آن با Workerهای دیگر حساب را بررسی کنید.
 - اگر رباتی قبلاً با `getUpdates`/Long Polling اجرا می‌شود، آن پردازش را پیش از فعال‌کردن Webhook متوقف کن؛ دو روش را نمی‌توان هم‌زمان برای یک ربات استفاده کرد.
 - خطاهای پردازش در Worker Logs ثبت می‌شوند و برای تحویل مجدد، در صورت خطا پاسخ 500 داده می‌شود.
 - گزارش بازار به CoinGecko، Alternative.me و Yahoo Finance وابسته است؛ دسترس‌پذیری و تأخیر داده‌ها تضمین‌شده نیست.
