@@ -24,3 +24,7 @@ Draft review completion, time saved, repeat use, satisfaction, and zero sensitiv
 - Sprout Social 2026 content strategy report: https://sproutsocial.com/insights/data/2026-social-media-content-strategy-report/
 - HubSpot 2026 social trends: https://blog.hubspot.com/marketing/social-media-predictions-2017?via=index
 These indicate ongoing content/marketing workflow pressure, not validated demand for this exact tool. Interview 8–12 admins before implementation.
+
+
+## زمان رسیدن به درآمد — فرضیه قابل آزمون
+برآورد زمان تا نخستین درآمد (فرضیه): ۳ تا ۶ هفته پس از pilot محدود و آزمون قیمت؛ فروش به تیم‌ها نیازمند اثبات صرفه‌جویی زمانی و کنترل محرمانگی متن است.
