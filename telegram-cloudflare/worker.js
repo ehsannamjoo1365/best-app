@@ -262,6 +262,14 @@ async function handleWebhook(request, env, botId) {
   let update;
   try { update = await request.json(); } catch { return new Response("Bad Request", { status: 400 }); }
   if (!Number.isInteger(update?.update_id)) return new Response("OK");
+  const chatId = update?.message?.chat?.id ?? update?.callback_query?.message?.chat?.id ?? "unscoped";
+  try {
+    const decision = await env.WEBHOOK_RATE_LIMITER.limit({ key: `${botId}:${String(chatId)}` });
+    if (!decision.success) return new Response("Too Many Requests", { status: 429, headers: { "retry-after": "60" } });
+  } catch (error) {
+    console.error("Webhook rate limiter unavailable");
+    return new Response("Service Unavailable", { status: 503 });
+  }
   try {
     const inserted = await env.DB.prepare("INSERT OR IGNORE INTO processed_updates (bot_id, update_id) VALUES (?, ?)")
       .bind(botId, update.update_id).run();
