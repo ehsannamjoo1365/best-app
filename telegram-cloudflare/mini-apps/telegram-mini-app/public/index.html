@@ -1,34 +1,9 @@
 <!doctype html>
-<html lang="fa" dir="rtl">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-  <meta name="theme-color" content="#101827">
-  <title>Social AI Hub</title>
-  <link rel="stylesheet" href="./app.css">
-  <script src="https://telegram.org/js/telegram-web-app.js"></script>
-</head>
-<body>
-  <main class="shell">
-    <header class="topbar">
-      <div class="brand"><span class="brand-mark">S</span><div><strong>Social AI Hub</strong><small>فضای مدیریت هوشمند محتوا</small></div></div>
-      <button id="lang" class="lang" type="button">EN</button>
-    </header>
-    <section class="welcome">
-      <p class="eyebrow" data-i18n="workspace">فضای کاری شما</p>
-      <h1><span id="userName">کاربر</span>، خوش آمدی</h1>
-      <p class="muted" data-i18n="intro">محتوا را آماده کن، بررسی کن و برای انتشار برنامه‌ریزی کن.</p>
-    </section>
-    <section id="authState" class="status loading"><span class="dot"></span><span data-i18n="checking">در حال بررسی اتصال امن تلگرام…</span></section>
-    <section class="grid">
-      <article class="tile"><span class="tile-icon">✍️</span><strong data-i18n="drafts">پیش‌نویس‌ها</strong><small data-i18n="draftsDesc">آماده‌سازی و نگهداری محتوا</small><span class="state" data-i18n="coming">در حال آماده‌سازی</span></article>
-      <article class="tile"><span class="tile-icon">📡</span><strong data-i18n="channels">شبکه‌ها و کانال‌ها</strong><small data-i18n="channelsDesc">مدیریت اتصال حساب‌ها</small><span class="state" data-i18n="notConnected">هنوز متصل نشده</span></article>
-      <article class="tile"><span class="tile-icon">🧠</span><strong data-i18n="assistant">دستیار هوش مصنوعی</strong><small data-i18n="assistantDesc">کمک در ایده‌پردازی و نگارش</small><span class="state" data-i18n="coming">در حال آماده‌سازی</span></article>
-      <article class="tile"><span class="tile-icon">🗓️</span><strong data-i18n="calendar">تقویم انتشار</strong><small data-i18n="calendarDesc">مرور برنامه محتوایی</small><span class="state" data-i18n="coming">در حال آماده‌سازی</span></article>
-    </section>
-    <section class="notice"><strong data-i18n="previewTitle">نسخهٔ اولیهٔ مینی‌اپ</strong><p data-i18n="previewText">ورود امن تلگرام در این نسخه بررسی می‌شود. اتصال شبکه‌های اجتماعی، انتشار واقعی و همگام‌سازی با وب‌اپ تا زمان تکمیل و آزمون سرور فعال نیستند.</p></section>
-    <footer><span>Social AI Hub</span><span id="build">Telegram Mini App · Preview</span></footer>
-  </main>
-  <script src="./app.js"></script>
-</body>
-</html>
+<html lang="fa" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#090d1b"><title>مرکز درخواست‌ها</title><script src="https://telegram.org/js/telegram-web-app.js?65"></script>
+<style>
+:root{color-scheme:dark;--bg:#090d1b;--text:#edf3ff;--muted:#9eacc7;--line:#24334f;--accent:#68d5c5;--blue:#7c9cff}*{box-sizing:border-box}body{margin:0;min-height:100vh;padding:calc(22px + env(safe-area-inset-top)) 16px calc(24px + env(safe-area-inset-bottom));background:radial-gradient(ellipse at 80% -10%,#26396b,transparent 42%),radial-gradient(ellipse at 0 80%,#123d46,transparent 35%),var(--bg);color:var(--text);font-family:Tahoma,Arial,sans-serif}main{max-width:620px;margin:auto}.top{display:flex;align-items:center;justify-content:space-between;margin-bottom:24px}.brand{display:flex;gap:12px;align-items:center}.logo{width:44px;height:44px;border-radius:14px;background:linear-gradient(135deg,var(--accent),var(--blue));display:grid;place-items:center;color:#07111e;font-weight:900;font-size:20px}.eyebrow{font-size:11px;color:var(--accent)}h1{font-size:16px;margin:4px 0 0}.pill{border:1px solid var(--line);border-radius:99px;padding:7px 10px;color:var(--muted);font-size:11px}.hero{padding:24px 20px;border:1px solid #32466a;border-radius:24px;background:linear-gradient(135deg,#172440ef,#10192bef)}h2{font-size:24px;line-height:1.55;margin:0 0 10px}.hero p{font-size:13px;color:var(--muted);line-height:2;margin:0}.status{margin-top:20px;padding:12px 14px;border-radius:14px;background:#0a1325;border:1px solid var(--line);font-size:12px;line-height:1.9;color:var(--muted)}.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px}.tile{min-height:126px;padding:17px;border:1px solid var(--line);border-radius:18px;background:#111a2dcc}.tile .ico{font-size:22px}.tile h3{font-size:14px;margin:12px 0 5px}.tile p{font-size:11px;line-height:1.8;color:var(--muted);margin:0}.disabled{opacity:.72}.section{margin-top:24px}.section h3{font-size:14px}.notice{border-right:3px solid #e6b85c;background:#201d19;color:#d9c9a9;border-radius:12px;padding:12px 14px;font-size:11px;line-height:2}.footer{text-align:center;color:#7584a1;font-size:10px;margin-top:24px}@media(max-width:360px){.grid{grid-template-columns:1fr}h2{font-size:21px}}
+</style></head><body><main><header class="top"><div class="brand"><div class="logo">T</div><div><div class="eyebrow">TELEGRAM MINI APP</div><h1>مرکز درخواست‌ها</h1></div></div><span class="pill" id="connection">در حال بررسی…</span></header>
+<section class="hero"><h2 id="greeting">درخواست‌هایت را منظم‌تر پیگیری کن</h2><p>فضایی ساده برای ارتباط با تیم پشتیبانی؛ نسخه فعلی در مرحله راه‌اندازی اولیه است.</p><div class="status" id="auth-status" role="status" aria-live="polite">در حال بررسی ورود امن تلگرام…</div></section>
+<section class="grid"><article class="tile disabled"><div class="ico">✉️</div><h3>ثبت درخواست</h3><p>فرم ثبت درخواست هنوز به سرور متصل نشده است.</p></article><article class="tile disabled"><div class="ico">🧾</div><h3>پیگیری درخواست</h3><p>نمایش وضعیت و پاسخ‌ها هنوز فعال نیست.</p></article><article class="tile"><div class="ico">🔐</div><h3>ورود امن</h3><p>هویت با اعتبارسنجی امضای تلگرام در سرور بررسی می‌شود.</p></article><article class="tile"><div class="ico">🌌</div><h3>طراحی موبایل‌محور</h3><p>رابط با تم تلگرام و فضای امن نمایشگر سازگار می‌شود.</p></article></section>
+<section class="section"><h3>وضعیت نسخه</h3><div class="notice">این نسخه فقط رابط اولیه و بررسی هویت تلگرام را ارائه می‌کند. هیچ درخواست یا اطلاعاتی در پایگاه داده ذخیره نمی‌شود؛ قابلیت ثبت و پیگیری هنوز آماده نیست.</div></section><div class="footer">نسخه آزمایشی • هیچ کلید خصوصی یا اطلاعات پرداختی درخواست نمی‌شود</div></main>
+<script>(()=>{const s=document.getElementById("auth-status"),c=document.getElementById("connection"),g=document.getElementById("greeting"),w=window.Telegram&&window.Telegram.WebApp;if(!w||!w.initData){c.textContent="خارج از تلگرام";s.textContent="برای بررسی هویت، این صفحه را از داخل تلگرام باز کن.";return;}w.ready();w.expand();if(w.themeParams){const p=w.themeParams;if(p.bg_color)document.documentElement.style.setProperty("--bg",p.bg_color);if(p.text_color)document.documentElement.style.setProperty("--text",p.text_color);if(p.hint_color)document.documentElement.style.setProperty("--muted",p.hint_color);if(p.button_color)document.documentElement.style.setProperty("--blue",p.button_color);}c.textContent="اتصال تلگرام";fetch("/mini-app/api/auth",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({initData:w.initData})}).then(async r=>{const d=await r.json().catch(()=>({}));if(!r.ok||!d.ok||!d.user)throw Error("auth");g.textContent="خوش آمدی، "+String(d.user.first_name||"کاربر").slice(0,64);s.textContent="هویت تلگرام با موفقیت اعتبارسنجی شد. قابلیت‌های ثبت و پیگیری درخواست در دست توسعه‌اند.";}).catch(()=>{s.textContent="اعتبارسنجی هویت انجام نشد. صفحه را دوباره از داخل تلگرام باز کن.";c.textContent="نیازمند بررسی";});})();</script></body></html>
