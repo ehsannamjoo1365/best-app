@@ -24,7 +24,7 @@ jobs:
         run: npm install
       - name: Run tests
         run: npm test
-      - name: Configure Worker secrets
+      - name: Validate deployment credentials
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
@@ -37,10 +37,9 @@ jobs:
           GROUP_WEBHOOK_SECRET: ${{ secrets.GROUP_WEBHOOK_SECRET }}
           ROBOT02_WEBHOOK_SECRET: ${{ secrets.ROBOT02_WEBHOOK_SECRET }}
           MARKET_WEBHOOK_SECRET: ${{ secrets.MARKET_WEBHOOK_SECRET }}
-          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
         run: |
           set -euo pipefail
-          for name in CLOUDFLARE_API_TOKEN OWNER_ID ROBERT_BOT_TOKEN GROUP_BOT_TOKEN ROBOT02_BOT_TOKEN MARKET_BOT_TOKEN ROBERT_WEBHOOK_SECRET GROUP_WEBHOOK_SECRET ROBOT02_WEBHOOK_SECRET MARKET_WEBHOOK_SECRET; do
+          for name in CLOUDFLARE_API_TOKEN ROBERT_BOT_TOKEN GROUP_BOT_TOKEN ROBOT02_BOT_TOKEN MARKET_BOT_TOKEN ROBERT_WEBHOOK_SECRET GROUP_WEBHOOK_SECRET ROBOT02_WEBHOOK_SECRET MARKET_WEBHOOK_SECRET; do
             if [ -z "${!name:-}" ]; then echo "Missing GitHub Actions secret: $name"; exit 1; fi
           done
           if [ -z "${CLOUDFLARE_ACCOUNT_ID:-}" ]; then
@@ -54,10 +53,33 @@ jobs:
             CLOUDFLARE_ACCOUNT_ID=$(printf '%s' "$accounts_json" | jq -r '.result[0].id')
           fi
           echo "CLOUDFLARE_ACCOUNT_ID=$CLOUDFLARE_ACCOUNT_ID" >> "$GITHUB_ENV"
-          for name in OWNER_ID ROBERT_BOT_TOKEN GROUP_BOT_TOKEN ROBOT02_BOT_TOKEN MARKET_BOT_TOKEN ROBERT_WEBHOOK_SECRET GROUP_WEBHOOK_SECRET ROBOT02_WEBHOOK_SECRET MARKET_WEBHOOK_SECRET; do
-            printf '%s' "${!name}" | npx wrangler secret put "$name"
-          done
-          if [ -n "${OPENAI_API_KEY:-}" ]; then printf '%s' "$OPENAI_API_KEY" | npx wrangler secret put OPENAI_API_KEY; fi
+          if [ -z "${OWNER_ID:-}" ]; then
+            echo "TELEGRAM_OWNER_ID is not set. Owner-only commands will remain disabled until configured."
+          fi
+      - name: Build temporary Worker secrets file
+        env:
+          OWNER_ID: ${{ secrets.TELEGRAM_OWNER_ID }}
+          ROBERT_BOT_TOKEN: ${{ secrets.ROBERT_BOT_TOKEN }}
+          GROUP_BOT_TOKEN: ${{ secrets.GROUP_BOT_TOKEN }}
+          ROBOT02_BOT_TOKEN: ${{ secrets.ROBOT02_BOT_TOKEN }}
+          MARKET_BOT_TOKEN: ${{ secrets.MARKET_BOT_TOKEN }}
+          ROBERT_WEBHOOK_SECRET: ${{ secrets.ROBERT_WEBHOOK_SECRET }}
+          GROUP_WEBHOOK_SECRET: ${{ secrets.GROUP_WEBHOOK_SECRET }}
+          ROBOT02_WEBHOOK_SECRET: ${{ secrets.ROBOT02_WEBHOOK_SECRET }}
+          MARKET_WEBHOOK_SECRET: ${{ secrets.MARKET_WEBHOOK_SECRET }}
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+        run: |
+          node --input-type=module <<'NODE'
+          import { writeFile } from "node:fs/promises";
+          const keys = [
+            "ROBERT_BOT_TOKEN", "GROUP_BOT_TOKEN", "ROBOT02_BOT_TOKEN", "MARKET_BOT_TOKEN",
+            "ROBERT_WEBHOOK_SECRET", "GROUP_WEBHOOK_SECRET", "ROBOT02_WEBHOOK_SECRET", "MARKET_WEBHOOK_SECRET"
+          ];
+          const secrets = Object.fromEntries(keys.map(key => [key, process.env[key]]));
+          secrets.OWNER_ID = process.env.OWNER_ID || "0";
+          if (process.env.OPENAI_API_KEY) secrets.OPENAI_API_KEY = process.env.OPENAI_API_KEY;
+          await writeFile("/tmp/worker-secrets.json", JSON.stringify(secrets), { mode: 0o600 });
+          NODE
       - name: Apply D1 schema
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
@@ -68,7 +90,8 @@ jobs:
           WORKER_BASE_URL: ${{ secrets.WORKER_BASE_URL }}
         run: |
           set -euo pipefail
-          npx wrangler deploy 2>&1 | tee /tmp/wrangler-deploy.log
+          npx wrangler deploy --secrets-file /tmp/worker-secrets.json 2>&1 | tee /tmp/wrangler-deploy.log
+          rm -f /tmp/worker-secrets.json
           deployed_url=$(grep -Eo 'https://[A-Za-z0-9.-]+\.workers\.dev' /tmp/wrangler-deploy.log | head -n 1 || true)
           if [ -n "$deployed_url" ]; then
             echo "WORKER_BASE_URL=$deployed_url" >> "$GITHUB_ENV"
