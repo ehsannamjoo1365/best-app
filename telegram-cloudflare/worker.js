@@ -254,6 +254,37 @@ async function processUpdate(env, botId, update) {
   if (botId === "market") return handleMarket(env, message, command, args);
 }
 
+async function verifyMiniAppInitData(initData, botToken) {
+  if (typeof initData !== "string" || !initData || !botToken) return null;
+  const params = new URLSearchParams(initData);
+  const suppliedHash = params.get("hash") || "";
+  const authDate = Number(params.get("auth_date"));
+  const now = Math.floor(Date.now() / 1000);
+  if (!/^[a-f0-9]{64}$/i.test(suppliedHash) || !Number.isFinite(authDate) || authDate > now + 60 || now - authDate > 86400) return null;
+  params.delete("hash");
+  const checkString = [...params.entries()].sort(([a], [b]) => a.localeCompare(b)).map(([k, v]) => `${k}=${v}`).join("\n");
+  const encoder = new TextEncoder();
+  const importHmacKey = async (raw) => crypto.subtle.importKey("raw", raw, { name: "HMAC", hash: "SHA-256" }, false, ["sign"]);
+  const secretKey = await importHmacKey(encoder.encode("WebAppData"));
+  const secret = new Uint8Array(await crypto.subtle.sign("HMAC", secretKey, encoder.encode(botToken)));
+  const dataKey = await importHmacKey(secret);
+  const digest = new Uint8Array(await crypto.subtle.sign("HMAC", dataKey, encoder.encode(checkString)));
+  const calculated = [...digest].map(b => b.toString(16).padStart(2, "0")).join("");
+  if (!safeEqual(calculated.toLowerCase(), suppliedHash.toLowerCase())) return null;
+  let user;
+  try { user = JSON.parse(params.get("user") || "null"); } catch { return null; }
+  if (!user || !Number.isSafeInteger(Number(user.id))) return null;
+  return { id: Number(user.id), first_name: String(user.first_name || "").slice(0, 64), last_name: String(user.last_name || "").slice(0, 64), username: String(user.username || "").slice(0, 64), language_code: String(user.language_code || "").slice(0, 16) };
+}
+
+async function handleMiniAppAuth(request, env) {
+  let body;
+  try { body = await request.json(); } catch { return json({ ok: false, error: "invalid_json" }, 400); }
+  const user = await verifyMiniAppInitData(body?.initData, env.ROBERT_BOT_TOKEN);
+  if (!user) return json({ ok: false, error: "telegram_auth_failed" }, 401);
+  return json({ ok: true, user });
+}
+
 async function handleWebhook(request, env, botId) {
   const config = BOT_CONFIG[botId];
   const supplied = request.headers.get("x-telegram-bot-api-secret-token") || "";
@@ -279,6 +310,14 @@ async function handleWebhook(request, env, botId) {
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
+    if (request.method === "GET" && (url.pathname === "/mini-app" || url.pathname.startsWith("/mini-app/"))) {
+      const assetUrl = new URL(request.url);
+      assetUrl.pathname = url.pathname.replace(/^\\/mini-app/, "") || "/";
+      return env.ASSETS.fetch(new Request(assetUrl, request));
+    }
+    if (request.method === "POST" && url.pathname === "/mini-app/api/auth") {
+      return handleMiniAppAuth(request, env);
+    }
     if (request.method === "GET" && url.pathname === "/health") return json({ ok: true, service: "telegram-serverless", bots: Object.keys(BOT_CONFIG) });
     const match = url.pathname.match(/^\/webhook\/(robert|group|robot02|market)$/);
     if (!match || request.method !== "POST") return new Response("Not Found", { status: 404 });
