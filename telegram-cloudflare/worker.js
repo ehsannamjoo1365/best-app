@@ -312,7 +312,7 @@ export default {
     const url = new URL(request.url);
     if (request.method === "GET" && (url.pathname === "/mini-app" || url.pathname.startsWith("/mini-app/"))) {
       const assetUrl = new URL(request.url);
-      assetUrl.pathname = url.pathname.replace(/^\\/mini-app/, "") || "/";
+      assetUrl.pathname = url.pathname.replace(/^\/mini-app/, "") || "/";
       return env.ASSETS.fetch(new Request(assetUrl, request));
     }
     if (request.method === "POST" && url.pathname === "/mini-app/api/auth") {
