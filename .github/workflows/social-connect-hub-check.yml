@@ -1,0 +1,24 @@
+name: Social Connect Hub checks
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - "social-growth-platform/**"
+      - ".github/workflows/social-connect-hub-check.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Validate Social Connect Hub
+        run: node social-growth-platform/tests/validate.mjs
