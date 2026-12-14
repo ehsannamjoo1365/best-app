@@ -23,7 +23,7 @@
 4. در مخزن `best-app` به مسیر Settings → Secrets and variables → Actions برو و Secretهای زیر را بساز:
    - `CLOUDFLARE_API_TOKEN`: توکن API با مجوز ویرایش Workers و D1 برای همان حساب
    - `CLOUDFLARE_ACCOUNT_ID`: شناسه حساب Cloudflare
-   - `TELEGRAM_OWNER_ID`: اختیاری در اولین استقرار؛ پس از اجرای `/myid` در گفت‌وگوی خصوصی ربات Robert، شناسه عددی را در این Secret قرار بده تا فرمان‌های مدیریتی فعال شوند.
+   - `TELEGRAM_OWNER_ID`: اختیاری؛ پس از اجرای `/myid` در گفت‌وگوی خصوصی ربات Robert، شناسه عددی را در این Secret قرار بده تا فرمان‌های مدیریتی فعال شوند. اگر خالی باشد، فرمان‌های مالک غیرفعال می‌مانند.
    - `ROBERT_BOT_TOKEN`, `GROUP_BOT_TOKEN`, `ROBOT02_BOT_TOKEN`, `MARKET_BOT_TOKEN`: چهار توکن مستقل
    - `ROBERT_WEBHOOK_SECRET`, `GROUP_WEBHOOK_SECRET`, `ROBOT02_WEBHOOK_SECRET`, `MARKET_WEBHOOK_SECRET`: چهار رشته تصادفی مستقل (فقط حروف انگلیسی، عدد، خط تیره و زیرخط)
    - اختیاری: `OPENAI_API_KEY`
@@ -67,3 +67,6 @@ curl -X POST "https://api.telegram.org/bot${ROBERT_BOT_TOKEN}/setWebhook" \
 - دکمه منوی ربات Robert در صورت شناسایی URL عمومی Worker به‌صورت خودکار تنظیم می‌شود.
 - اتصال حساب‌های شبکه اجتماعی، انتشار زمان‌بندی‌شده، همگام‌سازی داده‌های وب‌اپ و پرداخت هنوز در این نسخه فعال نیستند.
 - Worker جدید با نام `ehsan-telegram-hub` ساخته می‌شود؛ Worker موجود `esi3729` عمداً تغییر داده یا حذف نمی‌شود.
+
+
+**حداقل Secrets لازم برای استقرار Mini App:** `CLOUDFLARE_API_TOKEN` و `ROBERT_BOT_TOKEN`. مقدار `ROBERT_WEBHOOK_SECRET` به‌طور خودکار تولید می‌شود؛ ربات‌های دیگر و شناسه مالک اختیاری‌اند.
