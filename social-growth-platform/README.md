@@ -9,7 +9,7 @@ A scoped, browser-only MVP for organizing opted-in contacts and preparing multic
 - Search and remove contacts.
 - Manually record a contact's verified network connection from the supported list.
 - Select all eligible contacts, individual contacts, or one or more groups.
-- Select destination networks shared by every selected, consented contact.
+- Select destination networks per eligible contact; the UI shows how many selected contacts are connected to each network.
 - Compose text with optional image/video metadata, then save a local campaign draft.
 - Persian/English interface, RTL/LTR direction, and light/dark theme.
 
