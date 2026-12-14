@@ -159,3 +159,17 @@ test("Market /preview formats a report and sends it as HTML", async () => {
     assert.equal(telegramMessages[1].parse_mode, "HTML");
   } finally { globalThis.fetch = originalFetch; }
 });
+test("Robert /myid returns the sender's numeric Telegram user ID", async () => {
+  const originalFetch = globalThis.fetch;
+  let body;
+  globalThis.fetch = async (_url, init) => { body = JSON.parse(init.body); return Response.json({ ok: true, result: {} }); };
+  try {
+    const response = await worker.fetch(updateRequest("robert", "secret-robert", {
+      update_id: 606,
+      message: { text: "/myid", chat: { id: 99, type: "private" }, message_id: 9, from: { id: 123456789 } }
+    }), env());
+    assert.equal(response.status, 200);
+    assert.match(body.text, /123456789/);
+    assert.match(body.text, /TELEGRAM_OWNER_ID/);
+  } finally { globalThis.fetch = originalFetch; }
+});
