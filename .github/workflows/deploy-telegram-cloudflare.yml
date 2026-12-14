@@ -69,7 +69,7 @@ jobs:
         run: |
           set -euo pipefail
           npx wrangler deploy 2>&1 | tee /tmp/wrangler-deploy.log
-          deployed_url=$(grep -Eo 'https://[A-Za-z0-9.-]+\\.workers\\.dev' /tmp/wrangler-deploy.log | head -n 1 || true)
+          deployed_url=$(grep -Eo 'https://[A-Za-z0-9.-]+\.workers\.dev' /tmp/wrangler-deploy.log | head -n 1 || true)
           if [ -n "$deployed_url" ]; then
             echo "WORKER_BASE_URL=$deployed_url" >> "$GITHUB_ENV"
             echo "Detected deployed Worker URL."
