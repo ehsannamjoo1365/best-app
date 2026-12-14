@@ -33,14 +33,10 @@ jobs:
           GROUP_BOT_TOKEN: ${{ secrets.GROUP_BOT_TOKEN }}
           ROBOT02_BOT_TOKEN: ${{ secrets.ROBOT02_BOT_TOKEN }}
           MARKET_BOT_TOKEN: ${{ secrets.MARKET_BOT_TOKEN }}
-          ROBERT_WEBHOOK_SECRET: ${{ secrets.ROBERT_WEBHOOK_SECRET }}
-          GROUP_WEBHOOK_SECRET: ${{ secrets.GROUP_WEBHOOK_SECRET }}
-          ROBOT02_WEBHOOK_SECRET: ${{ secrets.ROBOT02_WEBHOOK_SECRET }}
-          MARKET_WEBHOOK_SECRET: ${{ secrets.MARKET_WEBHOOK_SECRET }}
         run: |
           set -euo pipefail
           missing=()
-          for name in CLOUDFLARE_API_TOKEN ROBERT_BOT_TOKEN ROBERT_WEBHOOK_SECRET; do
+          for name in CLOUDFLARE_API_TOKEN ROBERT_BOT_TOKEN; do
             if [ -z "${!name:-}" ]; then missing+=("$name"); fi
           done
           if [ "${#missing[@]}" -gt 0 ]; then
@@ -61,6 +57,17 @@ jobs:
           if [ -z "${OWNER_ID:-}" ]; then
             echo "TELEGRAM_OWNER_ID is not set. Owner-only commands will remain disabled until configured."
           fi
+          for pair in "ROBERT_BOT_TOKEN:ROBERT_WEBHOOK_SECRET" "GROUP_BOT_TOKEN:GROUP_WEBHOOK_SECRET" "ROBOT02_BOT_TOKEN:ROBOT02_WEBHOOK_SECRET" "MARKET_BOT_TOKEN:MARKET_WEBHOOK_SECRET"; do
+            token_name="${pair%%:*}"
+            secret_name="${pair##*:}"
+            token_value="${!token_name:-}"
+            secret_value="${!secret_name:-}"
+            if [ -n "$token_value" ]; then
+              if [ -z "$secret_value" ]; then secret_value=$(openssl rand -hex 32); fi
+              echo "::add-mask::$secret_value"
+              echo "$secret_name=$secret_value" >> "$GITHUB_ENV"
+            fi
+          done
       - name: Build temporary Worker secrets file
         env:
           OWNER_ID: ${{ secrets.TELEGRAM_OWNER_ID }}
@@ -68,10 +75,6 @@ jobs:
           GROUP_BOT_TOKEN: ${{ secrets.GROUP_BOT_TOKEN }}
           ROBOT02_BOT_TOKEN: ${{ secrets.ROBOT02_BOT_TOKEN }}
           MARKET_BOT_TOKEN: ${{ secrets.MARKET_BOT_TOKEN }}
-          ROBERT_WEBHOOK_SECRET: ${{ secrets.ROBERT_WEBHOOK_SECRET }}
-          GROUP_WEBHOOK_SECRET: ${{ secrets.GROUP_WEBHOOK_SECRET }}
-          ROBOT02_WEBHOOK_SECRET: ${{ secrets.ROBOT02_WEBHOOK_SECRET }}
-          MARKET_WEBHOOK_SECRET: ${{ secrets.MARKET_WEBHOOK_SECRET }}
           OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
         run: |
           node --input-type=module <<'NODE'
