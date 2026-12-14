@@ -1,0 +1,28 @@
+name: Telegram Market Bot CI
+on:
+  push:
+    paths:
+      - 'telegram-market-bot/**'
+      - '.github/workflows/market-bot-ci.yml'
+  pull_request:
+    paths:
+      - 'telegram-market-bot/**'
+      - '.github/workflows/market-bot-ci.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install dependencies
+        run: python -m pip install -r telegram-market-bot/requirements.txt
+      - name: Compile Python source
+        run: python -m py_compile telegram-market-bot/main.py
+      - name: Run unit tests
+        working-directory: telegram-market-bot
+        run: python -m unittest discover -s tests -v
