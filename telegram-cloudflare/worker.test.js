@@ -173,3 +173,38 @@ test("Robert /myid returns the sender's numeric Telegram user ID", async () => {
     assert.match(body.text, /TELEGRAM_OWNER_ID/);
   } finally { globalThis.fetch = originalFetch; }
 });
+
+
+test("Mini App root route maps to the assets root", async () => {
+  const e = env();
+  let requestedPath;
+  e.ASSETS = { async fetch(request) {
+    requestedPath = new URL(request.url).pathname;
+    return new Response("asset");
+  }};
+  const response = await worker.fetch(new Request("https://worker.test/mini-app/"), e);
+  assert.equal(response.status, 200);
+  assert.equal(requestedPath, "/");
+});
+
+test("Mini App nested asset route strips only the /mini-app prefix", async () => {
+  const e = env();
+  let requestedPath;
+  e.ASSETS = { async fetch(request) {
+    requestedPath = new URL(request.url).pathname;
+    return new Response("asset");
+  }};
+  const response = await worker.fetch(new Request("https://worker.test/mini-app/app.js"), e);
+  assert.equal(response.status, 200);
+  assert.equal(requestedPath, "/app.js");
+});
+
+test("Mini App authentication rejects missing Telegram initData", async () => {
+  const response = await worker.fetch(new Request("https://worker.test/mini-app/api/auth", {
+    method: "POST",
+    headers: { "content-type": "application/json" },
+    body: JSON.stringify({ initData: "" })
+  }), env());
+  assert.equal(response.status, 401);
+  assert.deepEqual(await response.json(), { ok: false, error: "telegram_auth_failed" });
+});
