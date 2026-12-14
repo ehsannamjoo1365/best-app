@@ -1,0 +1,25 @@
+name: Package Social AI Hub
+on:
+  push:
+    paths:
+      - ".github/workflows/package-social-ai-hub.yml"
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: write
+jobs:
+  package:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Create project ZIP
+        run: |
+          test -f social-ai-hub/index.php
+          zip -qr Social-AI-Hub.zip social-ai-hub
+      - name: Upload ZIP
+        uses: actions/upload-artifact@v4
+        with:
+          name: social-ai-hub-source
+          path: Social-AI-Hub.zip
+          if-no-files-found: error
+          retention-days: 7
