@@ -100,5 +100,5 @@ document.getElementById('legacyAsk').onclick=()=>{const q=legacyQuestion.value.t
 \nlang='fa';langBtn();function langBtn(){document.documentElement.lang=lang;document.documentElement.dir=lang==='fa'?'rtl':'ltr';document.querySelectorAll('[data-i18n]').forEach(el=>{const k=el.dataset.i18n;if(el.tagName==='INPUT'&&el.dataset.i18nPlaceholder)el.placeholder=t(k);else if(el.tagName!=='INPUT')el.textContent=t(k)});theme.textContent=t(document.body.classList.contains('light')?'themeDark':'theme');updateStats()}
 document.getElementById('lang').onclick=()=>{lang=lang==='fa'?'en':'fa';langBtn();langBtn.textContent=lang==='fa'?'EN':'فا'};
 document.getElementById('theme').onclick=()=>{document.body.classList.toggle('light');theme.textContent=t(document.body.classList.contains('light')?'themeDark':'theme')};
-langBtn();updateStats();
+langBtn();updateStats();renderLegacyPosts();
 </script></body></html>
