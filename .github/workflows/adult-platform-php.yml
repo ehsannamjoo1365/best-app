@@ -1,0 +1,31 @@
+name: Adult Platform PHP Checks
+
+on:
+  pull_request:
+    paths:
+      - "adult-video-platform/**"
+      - ".github/workflows/adult-platform-php.yml"
+  push:
+    branches:
+      - "feat/adult-video-platform-web-mvp"
+    paths:
+      - "adult-video-platform/**"
+      - ".github/workflows/adult-platform-php.yml"
+
+jobs:
+  php-lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: "8.4"
+      - name: PHP syntax check
+        run: php -l adult-video-platform/index.php
+      - name: Verify required project files
+        run: |
+          test -s adult-video-platform/index.php
+          test -s adult-video-platform/assets/style.css
+          test -s adult-video-platform/schema.sql
+          test -s adult-video-platform/README.md
+          test -s adult-video-platform/SECURITY-CHECKLIST.md
