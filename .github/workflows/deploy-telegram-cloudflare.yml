@@ -52,6 +52,28 @@ jobs:
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
         run: npx wrangler deploy
 
+      - name: Set Robert Mini App menu button (when base URL is configured)
+        env:
+          WORKER_BASE_URL: ${{ secrets.WORKER_BASE_URL }}
+          ROBERT_BOT_TOKEN: ${{ secrets.ROBERT_BOT_TOKEN }}
+        run: |
+          if [ -z "${WORKER_BASE_URL:-}" ]; then
+            echo "WORKER_BASE_URL is not set; Mini App menu button was not changed."
+            exit 0
+          fi
+          node --input-type=module <<'NODE'
+          const base = process.env.WORKER_BASE_URL.replace(/\\/+$/, "");
+          if (!base.startsWith("https://")) throw new Error("WORKER_BASE_URL must start with https://");
+          const response = await fetch(`https://api.telegram.org/bot${process.env.ROBERT_BOT_TOKEN}/setChatMenuButton`, {
+            method: "POST",
+            headers: { "content-type": "application/json" },
+            body: JSON.stringify({ menu_button: { type: "web_app", text: "Social AI Hub", web_app: { url: `${base}/mini-app/` } } })
+          });
+          const result = await response.json();
+          if (!response.ok || !result.ok) throw new Error(result.description || "Telegram menu button update failed");
+          console.log("Social AI Hub Mini App menu button configured.");
+          NODE
+
       - name: Register Telegram webhooks (optional on first deploy)
         env:
           WORKER_BASE_URL: ${{ secrets.WORKER_BASE_URL }}
