@@ -66,6 +66,7 @@ async function removeDestination(env, botId, chatId) {
 async function handleRobert(env, message, command, args) {
   const chatId = message.chat.id, reply = message.message_id;
   if (command === "start") return send(env, "robert", chatId, "سلام! من دستیار رابرت هستم. برای دیدن راهنما /help را بفرست.", reply);
+  if (command === "myid") return send(env, "robert", chatId, `شناسه عددی تلگرام شما: ${message.from?.id || "نامشخص"}\nاین عدد را در GitHub Actions Secret با نام TELEGRAM_OWNER_ID ثبت کن تا دستورات مدیریتی فعال شوند.`, reply);
   if (command === "help") return send(env, "robert", chatId, "/start — شروع\n/about — معرفی ربات\n/support متن — ارسال درخواست پشتیبانی برای مدیر\n/myid — شناسه عددی مالک برای تنظیم دسترسی\n/id — شناسه گفتگو", reply);
   if (command === "about") return send(env, "robert", chatId, "این ربات مستقلِ دستیار کاربران است. نسخه فعلی فرمان‌محور است و هنوز به مدل هوش مصنوعی متصل نیست.", reply);
   if (command === "myid") return send(env, "robert", chatId, `شناسه عددی حساب تلگرام شما: ${message.from?.id || "نامشخص"}\nاین شناسه را فقط در Secret با نام TELEGRAM_OWNER_ID در GitHub ثبت کن.`, reply);
