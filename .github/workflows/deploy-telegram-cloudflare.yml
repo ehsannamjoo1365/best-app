@@ -1,6 +1,12 @@
 name: Deploy Telegram Serverless Hub
 
 on:
+  push:
+    paths:
+      - 'telegram-cloudflare/worker.js'
+      - 'telegram-cloudflare/wrangler.jsonc'
+      - 'telegram-cloudflare/mini-apps/telegram-mini-app/**'
+      - '.github/workflows/deploy-telegram-cloudflare.yml'
   workflow_dispatch:
 
 jobs:
