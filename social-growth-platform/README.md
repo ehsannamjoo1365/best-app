@@ -40,3 +40,7 @@ Open index.html in a modern browser. No build step or third-party dependency is 
 ## Verification status
 
 This is a front-end prototype only. It is not a production messaging service and has not been connected to any social network.
+
+## Automated checks
+
+Run `node social-growth-platform/tests/validate.mjs` from the repository root. The scoped GitHub Actions workflow validates inline JavaScript syntax, consent gating, audience targeting, draft-only behavior, and CSV parsing (including quoted commas, escaped quotes, and multiline fields).
