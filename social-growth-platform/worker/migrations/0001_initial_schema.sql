@@ -76,12 +76,6 @@ BEFORE UPDATE ON consent_events
 BEGIN
   SELECT RAISE(ABORT, 'consent events are append-only');
 END;
-CREATE TRIGGER IF NOT EXISTS consent_events_no_delete
-BEFORE DELETE ON consent_events
-BEGIN
-  SELECT RAISE(ABORT, 'consent events are append-only');
-END;
-
 CREATE TABLE IF NOT EXISTS network_connections (
   id TEXT PRIMARY KEY,
   tenant_id TEXT NOT NULL,
