@@ -18,6 +18,7 @@ Responsive, browser-only MVP for planning social content and organizing consente
 - Select all eligible contacts, individual contacts, or one or more groups.
 - Select destination networks per eligible contact; the UI shows how many selected contacts are connected to each network.
 - Compose campaign text with optional image/video selection, then save a local campaign draft.
+- Export a local JSON backup of contacts, groups, consent records, and campaign drafts.
 - Persian/English interface, RTL/LTR direction, and light/dark theme.
 
 ## Supported network labels
@@ -34,7 +35,7 @@ A label in the UI is **not** an integration. Connections are manually recorded a
 - Server database, multi-user authentication, cross-device synchronization, or encrypted storage.
 - Uploading media to a provider. The browser stores campaign text and media filename/type metadata only.
 
-The Save Campaign button only creates a local draft. It never sends a message. Data is stored in this browser's localStorage and is not encrypted or synchronized. Do not enter secrets or sensitive personal data.
+The JSON backup is generated in the browser only when the user clicks Export; store the downloaded file securely. The Save Campaign button only creates a local draft. It never sends a message. Data is stored in this browser's localStorage and is not encrypted or synchronized. Do not enter secrets or sensitive personal data.
 
 ## Safety and compliance boundaries
 
