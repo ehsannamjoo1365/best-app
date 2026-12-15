@@ -71,6 +71,7 @@ The JSON is stored as UTF-8. Validate it with:
 python -m json.tool service-sales/data/services.json > /dev/null
 node --check service-sales/assets/catalog.js
 node --check service-sales/assets/service.js
+node service-sales/tests/validate.mjs
 ```
 
 A successful local static preview is not a production deployment. Host it only after the actual domain document root and publishing permissions are confirmed.
