@@ -6,12 +6,14 @@ import worker from "./worker.js";
 function makeDb() {
   const updates = new Set();
   const destinations = new Map();
+  const rateCounts = new Map();
   return {
     prepare(sql) {
       let values = [];
       return {
         bind(...args) { values = args; return this; },
         async run() {
+          if (sql.startsWith("DELETE FROM webhook_rate_limits")) return { meta: { changes: 1 } };
           if (sql.startsWith("INSERT OR IGNORE INTO processed_updates")) {
             const key = `${values[0]}:${values[1]}`;
             if (updates.has(key)) return { meta: { changes: 0 } };
@@ -28,6 +30,15 @@ function makeDb() {
             destinations.delete(`${values[0]}:${values[1]}`); return { meta: { changes: 1 } };
           }
           return { meta: { changes: 0 } };
+        },
+        async first() {
+          if (sql.startsWith("INSERT INTO webhook_rate_limits")) {
+            const key = `${values[0]}:${values[1]}`;
+            const count = (rateCounts.get(key) || 0) + 1;
+            rateCounts.set(key, count);
+            return { request_count: count };
+          }
+          return null;
         },
         async all() {
           if (sql.startsWith("SELECT chat_id, title, kind FROM destinations")) {
@@ -221,4 +232,31 @@ test("Mini App content queue remains empty and production publishing stays disab
   assert.equal(queue.policy_gate.adult_project, "stopped");
   assert.equal(queue.policy_gate.explicit_media_allowed_in_queue, false);
   assert.deepEqual(queue.items, []);
+});
+
+
+test("webhook rate limit allows 600 authenticated requests per bot per minute", async () => {
+  const e = env();
+  const request = updateRequest("robert", "secret-robert", {
+    update_id: 707, message: { text: "/start", chat: { id: 99, type: "private" }, message_id: 1, from: { id: 123456789 } }
+  });
+  const originalFetch = globalThis.fetch;
+  globalThis.fetch = async () => Response.json({ ok: true, result: {} });
+  try {
+    for (let i = 0; i < 600; i++) {
+      const response = await worker.fetch(request, e);
+      assert.equal(response.status, 200);
+    }
+    const limited = await worker.fetch(request, e);
+    assert.equal(limited.status, 429);
+    assert.equal(limited.headers.get("retry-after"), "60");
+  } finally { globalThis.fetch = originalFetch; }
+});
+
+test("invalid webhook secrets do not consume the authenticated rate limit", async () => {
+  const e = env();
+  const bad = await worker.fetch(updateRequest("robert", "wrong", { update_id: 808 }), e);
+  assert.equal(bad.status, 403);
+  const good = await worker.fetch(updateRequest("robert", "secret-robert", { update_id: 809 }), e);
+  assert.equal(good.status, 200);
 });
