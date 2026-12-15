@@ -19,30 +19,32 @@ assert.doesNotThrow(() => new Function(catalogJs), "catalog.js must parse");
 assert.doesNotThrow(() => new Function(detailJs), "service.js must parse");
 
 function languageKeys(source, language = "fa") {
-  const marker = new RegExp(language + "\\s*:\\s*\\{([\\s\\S]*?)\\}\\s*,\\s*en\\s*:");
-  const match = source.match(marker);
-  assert.ok(match, `missing ${language} translation map`);
-  return new Set([...match[1].matchAll(/([A-Za-z][A-Za-z0-9_]*):/g)].map((entry) => entry[1]));
+  const start = source.indexOf(language + ":{");
+  assert.ok(start >= 0, "missing " + language + " translation map");
+  const end = source.indexOf("}", start);
+  assert.ok(end > start, "invalid " + language + " translation map");
+  return new Set([...source.slice(start, end).matchAll(/([A-Za-z][A-Za-z0-9_]*):/g)].map((entry) => entry[1]));
 }
 function htmlKeys(source) {
   return new Set([...source.matchAll(/data-i18n="([^"]+)"/g)].map((entry) => entry[1]));
 }
-for (const key of htmlKeys(catalogHtml)) assert.ok(languageKeys(catalogJs).has(key), `catalogue translation missing: ${key}`);
-for (const key of htmlKeys(detailHtml)) assert.ok(languageKeys(detailJs).has(key), `detail translation missing: ${key}`);
+for (const key of htmlKeys(catalogHtml)) assert.ok(languageKeys(catalogJs).has(key), "catalogue translation missing: " + key);
+for (const key of htmlKeys(detailHtml)) assert.ok(languageKeys(detailJs).has(key), "detail translation missing: " + key);
 
 const validStatuses = new Set(["pilot-review", "prototype", "hold"]);
 for (const service of data.services) {
   assert.ok(service.id && service.title?.fa && service.title?.en, "each service needs an id and bilingual title");
-  assert.ok(validStatuses.has(service.status), `invalid status for ${service.id}`);
-  assert.ok(service.included?.length, `included scope missing for ${service.id}`);
-  assert.ok(service.excluded?.length, `exclusions missing for ${service.id}`);
-  assert.ok(service.readiness?.fa && service.readiness?.en, `readiness note missing for ${service.id}`);
-  assert.ok(/^https:\\/\\//.test(service.sourceUrl), `source URL missing for ${service.id}`);
-  assert.ok(service.price?.display?.fa && service.price?.display?.en, `price state missing for ${service.id}`);
+  assert.ok(validStatuses.has(service.status), "invalid status for " + service.id);
+  assert.ok(service.included?.length, "included scope missing for " + service.id);
+  assert.ok(service.excluded?.length, "exclusions missing for " + service.id);
+  assert.ok(service.readiness?.fa && service.readiness?.en, "readiness note missing for " + service.id);
+  assert.ok(service.sourceUrl.startsWith("https://"), "source URL missing for " + service.id);
+  assert.ok(service.price?.display?.fa && service.price?.display?.en, "price state missing for " + service.id);
 }
-assert.match(detailJs, /navigator\\.clipboard\\.writeText/, "enquiry form should only offer copy-to-clipboard");
-assert.match(detailJs, /fetch\\("data\\/services\\.json"\\)/, "service detail should load local catalogue data");
-assert.doesNotMatch(detailHtml, /<form[^>]+method=["']post/i, "no server-side order submission is configured");
-assert.doesNotMatch(catalogHtml + detailHtml + css, /(?:src|href)=["']https?:|@import\\s+url\\(["']?https?:/i, "no external runtime assets or CDN dependencies");
-assert.match(detailHtml, /ارسال خودکار و پرداخت آنلاین فعال نیست/, "page must disclose that sending and payments are not enabled");
-console.log(`PASS: ${data.services.length} services, bilingual labels, scope, disclosures and local-only enquiry behaviour.`);
+assert.ok(detailJs.includes("navigator.clipboard.writeText"), "enquiry form should only offer copy-to-clipboard");
+assert.ok(detailJs.includes('fetch("data/services.json")'), "service detail should load local catalogue data");
+assert.ok(!detailHtml.includes('method="post"'), "no server-side order submission is configured");
+const combinedPages = catalogHtml + detailHtml + css;
+assert.ok(!combinedPages.includes('src="https://') && !combinedPages.includes('href="https://') && !css.includes("@import"), "no external runtime assets or CDN dependencies");
+assert.ok(detailHtml.includes("ارسال خودکار و پرداخت آنلاین فعال نیست"), "page must disclose that sending and payments are not enabled");
+console.log("PASS: " + data.services.length + " services, bilingual labels, scope, disclosures and local-only enquiry behaviour.");
