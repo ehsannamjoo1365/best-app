@@ -8,7 +8,7 @@ function setLang(value){
  lang=value;localStorage.setItem("service-sales-language",lang);document.documentElement.lang=lang;document.documentElement.dir=lang==="fa"?"rtl":"ltr";
  document.querySelectorAll("[data-i18n]").forEach(el=>{const k=el.dataset.i18n;if(textMap[lang][k])el.textContent=textMap[lang][k];});
  const toggle=document.getElementById("languageToggle");if(toggle)toggle.textContent=lang==="fa"?"EN":"فا";
- if(activeService)renderDetail(activeService);
+ if(activeService){document.title=activeService.title[lang]+" | Service Studio";renderDetail(activeService);}
 }
 function list(items){return `<ul>${items.map(x=>`<li>${esc(x[lang])}</li>`).join("")}</ul>`;}
 function renderDetail(s){
