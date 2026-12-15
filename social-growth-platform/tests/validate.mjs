@@ -11,6 +11,9 @@ assert.ok(source.includes('data.contacts.filter(c=>hasValidConsent(c))'), 'only 
 assert.ok(source.includes('consentSource:(o.consent_source||'), 'CSV imports consent source');
 assert.ok(source.includes('consentAt:(o.consent_at||'), 'CSV imports consent date');
 assert.ok(source.includes('networkTargets:Object.fromEntries'), 'campaign stores per-network recipient mapping');
+assert.ok(source.includes("document.getElementById('exportBackup').onclick"), 'local JSON backup export is available');
+assert.ok(source.includes('schemaVersion:1,exportedAt:'), 'backup includes schema version and export timestamp');
+assert.ok(source.includes('const today=[now.getFullYear()'), 'consent date comparison uses local calendar date');
 assert.ok(source.includes("status:'draft'"), 'campaigns are saved as drafts');
 assert.ok(source.includes("audienceMode.value==='groups'"), 'group audience selection exists');
 assert.ok(source.includes('importCsv.onclick'), 'CSV import action exists');
