@@ -16,6 +16,20 @@ function safeEqual(a, b) {
   return diff === 0;
 }
 
+// A per-bot fixed-window limit protects the webhook handler after Telegram's
+// secret-token check. Tune WEBHOOK_RATE_LIMIT_PER_MINUTE for expected traffic.
+const WEBHOOK_RATE_LIMIT_PER_MINUTE = 600;
+
+async function allowWebhookRequest(env, botId, now = Date.now()) {
+  const windowStart = Math.floor(now / 60000);
+  const row = await env.DB.prepare(
+    "INSERT INTO webhook_rate_limits (bot_id, window_start, request_count) VALUES (?, ?, 1) " +
+    "ON CONFLICT(bot_id, window_start) DO UPDATE SET request_count = request_count + 1 " +
+    "RETURNING request_count"
+  ).bind(botId, windowStart).first();
+  return Number(row?.request_count || 0) <= WEBHOOK_RATE_LIMIT_PER_MINUTE;
+}
+
 async function telegram(env, botId, method, payload = {}) {
   const config = BOT_CONFIG[botId];
   const token = env[config.token];
@@ -292,6 +306,14 @@ async function handleWebhook(request, env, botId) {
   const supplied = request.headers.get("x-telegram-bot-api-secret-token") || "";
   const expected = env[config.secret] || "";
   if (!expected || !safeEqual(supplied, expected)) return new Response("Forbidden", { status: 403 });
+  try {
+    if (!await allowWebhookRequest(env, botId)) {
+      return new Response("Too Many Requests", { status: 429, headers: { "retry-after": "60" } });
+    }
+  } catch (error) {
+    console.error(`Webhook rate-limit check failed for ${botId}:`, error?.message || "unknown error");
+    return new Response("Service Unavailable", { status: 503, headers: { "retry-after": "60" } });
+  }
   let update;
   try { update = await request.json(); } catch { return new Response("Bad Request", { status: 400 }); }
   if (!Number.isInteger(update?.update_id)) return new Response("OK");
@@ -329,6 +351,7 @@ export default {
     ctx.waitUntil((async () => {
       try {
         await env.DB.prepare("DELETE FROM processed_updates WHERE processed_at < datetime('now', '-30 days')").run();
+        await env.DB.prepare("DELETE FROM webhook_rate_limits WHERE window_start < ?").bind(Math.floor(Date.now() / 60000) - 60).run();
         const result = await broadcastMarket(env);
         console.log(`Market cron complete: sent=${result.sent}, failed=${result.failed}, total=${result.total}`);
       } catch (error) {
