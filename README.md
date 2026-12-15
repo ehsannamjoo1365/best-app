@@ -39,3 +39,7 @@ This README describes only the repository structure and capabilities documented 
 ## Maintainer
 
 GitHub: [@ehsannamjoo1365](https://github.com/ehsannamjoo1365)
+
+## Service sales templates
+
+A bilingual Persian RTL / English LTR static service catalogue and reusable detail-page template is available in [`service-sales/`](./service-sales/). It describes repository-backed capabilities and explicitly labels pilots and prototypes; it is not a payment system or a production deployment.

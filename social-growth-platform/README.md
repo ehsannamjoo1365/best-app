@@ -51,3 +51,7 @@ Run `node social-growth-platform/tests/validate.mjs` from the repository root. T
 ## Verification status
 
 This is a front-end prototype only. It is not a production messaging service and has not been connected to any social network.
+
+## Service preview page
+
+The current browser-only capabilities and explicit non-implemented items are described in [`../service-sales/service.html?id=social-growth-hub-preview`](../service-sales/service.html?id=social-growth-hub-preview). This is a prototype preview only: it does not send, schedule or deliver social messages.

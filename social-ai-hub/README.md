@@ -30,3 +30,7 @@ This is an MVP starter, not a production-ready SaaS:
 - PWA installation is browser-based; this repository does not include a native Android/iOS application.
 
 The existing repository files outside `social-ai-hub/` are preserved.
+
+## Service preview page
+
+The MVP status and current exclusions are described in [`../service-sales/service.html?id=social-ai-hub-review`](../service-sales/service.html?id=social-ai-hub-review). This page is for technical review only; the project is not advertised as a production-ready social SaaS.

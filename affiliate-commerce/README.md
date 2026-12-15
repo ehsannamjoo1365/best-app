@@ -14,3 +14,7 @@ MVP frontend for an online storefront with affiliate/marketer workflows.
 - Real AI backend and database
 
 All products/prices are illustrative. Links are local prototypes only; they do not track purchases or create payable commissions.
+
+## Service preview page
+
+The sample catalogue and affiliate prototype are described in [`../service-sales/service.html?id=partner-commerce-prototype`](../service-sales/service.html?id=partner-commerce-prototype). It is not open for real orders: checkout, payment, inventory, attribution and commission accounting are not implemented.

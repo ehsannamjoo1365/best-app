@@ -44,3 +44,7 @@ python main.py
 - قیمت‌ها و شاخص‌ها ممکن است تأخیر یا محدودیت API داشته باشند؛ داده ناموجود به‌صورت ساختگی تولید نمی‌شود.
 - تحلیل، آموزشی و غیرشخصی است؛ سیگنال خرید/فروش یا تضمین سود ارائه نمی‌کند.
 - قبل از استفاده عمومی، محدودیت نرخ API، خطاهای ارسال، مجوزهای ربات و پایداری هاست را پایش کن.
+
+## Service preview page
+
+The standalone Python deployment path has its own separate service page at [`../service-sales/service.html?id=telegram-market-bot-python`](../service-sales/service.html?id=telegram-market-bot-python). It is not the Cloudflare Workers Market bot in `telegram-cloudflare/`; the two deployments, hosting requirements and operations must remain separate. The page is pilot-review only until persistent hosting and real Telegram delivery are verified.
