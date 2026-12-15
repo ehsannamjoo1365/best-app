@@ -23,5 +23,8 @@ This is a front-end preview, not a production adult-content service. The access 
 8. Add admin review, copyright/licensing records, takedown process, audit logs, abuse reporting and moderation.
 9. Publish only after legal, age-assurance, payment-provider and Telegram policy checks are complete.
 
+## Worker asset packaging
+The same static UI is mirrored to `telegram-cloudflare/mini-apps/telegram-mini-app/public/after-hours/` so the existing Worker asset binding can serve it at `/mini-app/after-hours/` without changing the existing bots or replacing the Worker asset root. The current Worker does not yet implement `/mini-app/api/adult/access`; production access therefore remains fail-closed and the page will not open its catalogue on the live Worker until that endpoint is implemented.
+
 ## Local preview
 Open index.html in a browser. The preview has sample story data and non-functional video/VIP actions. Do not publish this static preview as a production service.
