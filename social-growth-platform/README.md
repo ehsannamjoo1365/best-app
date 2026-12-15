@@ -11,7 +11,7 @@ Responsive, browser-only MVP for planning social content and organizing consente
 
 ## Social Connect Hub additions
 
-- Add contacts individually, assign one or more groups, and record recipient consent.
+- Add contacts individually, assign one or more groups, and record recipient consent with a source and date; existing contacts can update or revoke the record.
 - Create groups and import contacts from CSV (`name,handle,groups,consent`; separate group names with `|`). Quoted commas, escaped quotes, and multiline fields are supported.
 - Search and remove contacts.
 - Manually record a contact's verified network connection from the supported list.
@@ -38,7 +38,7 @@ The Save Campaign button only creates a local draft. It never sends a message. D
 
 ## Safety and compliance boundaries
 
-Only add contacts who have a lawful basis and appropriate consent for the intended communication. Use official provider APIs and their permission, rate, content, and opt-in requirements before implementing any publishing integration. Do not scrape private accounts, infer undisclosed social profiles, bypass platform restrictions, or send unsolicited bulk messages.
+The source/date fields are an audit aid, not proof that consent is legally valid. Keep the original opt-in evidence securely and honor withdrawal promptly. Only add contacts who have a lawful basis and appropriate consent for the intended communication. Use official provider APIs and their permission, rate, content, and opt-in requirements before implementing any publishing integration. Do not scrape private accounts, infer undisclosed social profiles, bypass platform restrictions, or send unsolicited bulk messages.
 
 ## Run
 
@@ -46,7 +46,7 @@ Open `index.html` in a modern browser. No build step or third-party dependency i
 
 ## Automated checks
 
-Run `node social-growth-platform/tests/validate.mjs` from the repository root. The scoped GitHub Actions workflow validates inline JavaScript syntax, consent gating, audience targeting, draft-only behavior, preservation of the original content planner, and CSV parsing (including quoted commas, escaped quotes, and multiline fields).
+Run `node social-growth-platform/tests/validate.mjs` from the repository root. The scoped GitHub Actions workflow validates inline JavaScript syntax, auditable consent source/date validation, audience targeting, draft-only behavior, preservation of the original content planner, and CSV parsing (including quoted commas, escaped quotes, and multiline fields).
 
 ## Verification status
 
