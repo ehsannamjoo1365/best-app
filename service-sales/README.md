@@ -27,7 +27,8 @@ Open `http://localhost:8000/service-sales/`. No package install, build command, 
 |---|---|---|
 | Telegram Group Assistant | Pilot review only | Welcome event, `/rules`, `/id`; live deployment and bot tests still required. |
 | Telegram Admin Announcements | Pilot review only | Owner-controlled destination registration and manual `/notify`; live delivery must be tested. |
-| AIVerse Market Brief | Pilot review only | Price/market summary, `/preview`, `/sendnow`; sources can fail or be delayed. |
+| AIVerse Market Brief (Cloudflare Worker) | Pilot review only | Price/market summary, `/preview`, `/sendnow`; sources can fail or be delayed. |
+| AIVerse Market Bot (Python) | Separate pilot review only | Python polling, SQLite and scheduled reports; requires persistent VPS/container hosting and is not the Cloudflare Worker bot. |
 | Social Growth Hub | Prototype preview only | Local drafts, manual contacts/groups/CSV and consent records; no sending or scheduling. |
 | Social AI Hub | Operational sale on hold | MVP; no OAuth, live social publishing or payments. |
 | Partner Commerce | Operational sale on hold | Sample catalogue/referral prototype; no real checkout or commission ledger. |
