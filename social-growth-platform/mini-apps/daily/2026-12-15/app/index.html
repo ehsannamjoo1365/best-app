@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Content Angle Workshop</title>
+<style>
+:root{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;color:#172033;background:#f4f6fb}
+*{box-sizing:border-box}body{margin:0;padding:24px}.wrap{max-width:900px;margin:auto}.top,.panel{background:#fff;border:1px solid #dfe5ef;border-radius:18px;padding:22px;margin-bottom:16px}
+h1{margin:0 0 8px;font-size:1.6rem}p{line-height:1.8;color:#526078}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+label{display:block;font-weight:650;margin-bottom:6px}input,select,textarea,button{font:inherit;width:100%;padding:11px;border:1px solid #cbd4e2;border-radius:10px;background:white;color:inherit}
+textarea{min-height:88px}button{cursor:pointer;background:#243b64;color:white;border:0;font-weight:700;margin-top:12px}.secondary{background:#edf1f7;color:#243b64}
+.card{border:1px solid #dfe5ef;border-radius:14px;padding:14px;margin:10px 0}.muted{font-size:.9rem;color:#66748b}.actions{display:flex;gap:8px;flex-wrap:wrap}.actions button{width:auto;flex:1}
+.notice{background:#fff7df;border:1px solid #f0dda0;padding:12px;border-radius:12px;color:#624c13}
+[hidden]{display:none!important}
+</style></head>
+<body><main class="wrap">
+<header class="top"><div class="actions"><strong>Content Angle Workshop</strong><button class="secondary" id="lang" type="button" style="max-width:130px">English</button></div>
+<h1 id="heading">کارگاه زاویه‌یابی محتوا</h1><p id="intro">برای یک کسب‌وکار، چند ایده محتوایی قابل ویرایش بسازید. خروجی فقط پیش‌نویس محلی است؛ چیزی منتشر نمی‌شود.</p></header>
+<section class="panel"><div class="grid">
+<div><label for="business" id="lb-business">نوع کسب‌وکار</label><input id="business" maxlength="80" placeholder="مثلاً فروشگاه گل"></div>
+<div><label for="goal" id="lb-goal">هدف محتوا</label><select id="goal"><option value="awareness">آگاهی از برند</option><option value="education">آموزش</option><option value="trust">اعتمادسازی</option><option value="leads">دریافت سرنخ</option></select></div>
+<div><label for="audience" id="lb-audience">مخاطب</label><input id="audience" maxlength="100" placeholder="مثلاً زوج‌های جوان"></div>
+</div><button id="generate" type="button">ساخت ۵ زاویه پیشنهادی</button></section>
+<section class="panel"><h2 id="results-title">پیشنهادها</h2><div id="results" aria-live="polite"><p class="muted">پس از تکمیل فرم، پیشنهادها اینجا نمایش داده می‌شوند.</p></div>
+<div class="actions"><button id="save" type="button" class="secondary">ذخیره پیش‌نویس در همین مرورگر</button><button id="copy" type="button" class="secondary">کپی متن</button></div><p class="muted" id="save-status"></p></section>
+<p class="notice" id="privacy">حریم خصوصی: داده‌ها فقط در localStorage همین مرورگر ذخیره می‌شوند؛ سرور، همگام‌سازی یا رمزنگاری وجود ندارد. اطلاعات محرمانه یا شخصی وارد نکنید. هیچ شبکه اجتماعی متصل نیست و انتشار خودکار انجام نمی‌شود.</p>
+</main>
+<script>
+(()=>{
+const $=id=>document.getElementById(id);
+let lang='fa',drafts=[];
+const copy={
+fa:{heading:'کارگاه زاویه‌یابی محتوا',intro:'برای یک کسب‌وکار، چند ایده محتوایی قابل ویرایش بسازید. خروجی فقط پیش‌نویس محلی است؛ چیزی منتشر نمی‌شود.',business:'نوع کسب‌وکار',goal:'هدف محتوا',audience:'مخاطب',generate:'ساخت ۵ زاویه پیشنهادی',results:'پیشنهادها',save:'ذخیره پیش‌نویس در همین مرورگر',copy:'کپی متن',empty:'ابتدا نوع کسب‌وکار و مخاطب را وارد کنید.',privacy:'حریم خصوصی: داده‌ها فقط در localStorage همین مرورگر ذخیره می‌شوند؛ سرور، همگام‌سازی یا رمزنگاری وجود ندارد. اطلاعات محرمانه یا شخصی وارد نکنید. هیچ شبکه اجتماعی متصل نیست و انتشار خودکار انجام نمی‌شود.',angles:['راهنمای شروع','اشتباه رایج','پشت صحنه','پرسش پرتکرار','مقایسه آگاهانه'],hooks:['سه نکته که قبل از انتخاب {business} باید بدانید','این اشتباه رایج در {business} را چطور دور بزنیم؟','از ایده تا نتیجه: نگاهی به پشت صحنه {business}','پاسخ کوتاه به یک سؤال مهم درباره {business}','برای انتخاب بهتر {business} این معیارها را مقایسه کنید'],cta:['راهنمای کامل را ببینید','سؤال خود را بپرسید','نمونه کار را بررسی کنید','برای دریافت جزئیات پیام بدهید','گزینه‌ها را مقایسه کنید'],saved:'پیش‌نویس در همین مرورگر ذخیره شد.',copied:'متن کپی شد.'},
+en:{heading:'Content Angle Workshop',intro:'Create editable content ideas for a business. Output stays as a local draft; nothing is published.',business:'Business type',goal:'Content goal',audience:'Audience',generate:'Generate 5 angles',results:'Suggestions',save:'Save draft in this browser',copy:'Copy text',empty:'Enter a business type and audience first.',privacy:'Privacy: data is stored only in this browser localStorage. There is no server, sync, or encryption. Do not enter sensitive or personal information. No social network is connected and nothing is auto-published.',angles:['Getting started','Common mistake','Behind the scenes','Frequently asked question','Informed comparison'],hooks:['Three things to know before choosing {business}','How can you avoid this common {business} mistake?','From idea to result: behind the scenes of {business}','A quick answer to an important {business} question','Compare these criteria to choose {business} wisely'],cta:['View the full guide','Ask a question','See an example','Message for details','Compare the options'],saved:'Draft saved in this browser.',copied:'Text copied.'}
+};
+let current=[];
+function render(){const t=copy[lang];document.documentElement.lang=lang;document.documentElement.dir=lang==='fa'?'rtl':'ltr';['heading','intro','lb-business','lb-goal','lb-audience','generate','results-title','save','copy','privacy'].forEach((id,i)=>{const key=['heading','intro','business','goal','audience','generate','results','save','copy','privacy'][i];$(id).textContent=t[key]});$('lang').textContent=lang==='fa'?'English':'فارسی';$('goal').innerHTML=lang==='fa'?'<option value="awareness">آگاهی از برند</option><option value="education">آموزش</option><option value="trust">اعتمادسازی</option><option value="leads">دریافت سرنخ</option>':'<option value="awareness">Awareness</option><option value="education">Education</option><option value="trust">Trust</option><option value="leads">Lead generation</option>';draw();}
+function draw(){const t=copy[lang];$('results').replaceChildren();current.forEach((item,i)=>{const article=document.createElement('article');article.className='card';const h=document.createElement('h3');h.textContent=(i+1)+'. '+item.angle;const p=document.createElement('p');p.textContent=item.hook;const b=document.createElement('strong');b.textContent='CTA: '+item.cta;article.append(h,p,b);$('results').append(article)});if(!current.length){const p=document.createElement('p');p.className='muted';p.textContent=t.empty;$('results').append(p)}}
+$('lang').addEventListener('click',()=>{lang=lang==='fa'?'en':'fa';render()});
+$('generate').addEventListener('click',()=>{const t=copy[lang],business=$('business').value.trim(),audience=$('audience').value.trim();if(!business||!audience){current=[];draw();return}current=t.angles.map((angle,i)=>({angle,hook:t.hooks[i].replaceAll('{business}',business)+' — '+(lang==='fa'?'مناسب برای ':'For ')+audience,cta:t.cta[i]}));draw()});
+$('save').addEventListener('click',()=>{if(!current.length){$('save-status').textContent=copy[lang].empty;return}const item={business:$('business').value.trim(),audience:$('audience').value.trim(),goal:$('goal').value,language:lang,items:current,savedAt:new Date().toISOString()};try{drafts=JSON.parse(localStorage.getItem('content-angle-workshop-v1')||'[]');drafts.push(item);localStorage.setItem('content-angle-workshop-v1',JSON.stringify(drafts));$('save-status').textContent=copy[lang].saved}catch(e){$('save-status').textContent='Local storage unavailable.'}});
+$('copy').addEventListener('click',async()=>{const text=current.map((x,i)=>(i+1)+'. '+x.angle+'\n'+x.hook+'\nCTA: '+x.cta).join('\n\n');if(!text)return;try{await navigator.clipboard.writeText(text);$('save-status').textContent=copy[lang].copied}catch(e){$('save-status').textContent='Clipboard unavailable; select and copy manually.'}});
+render();
+})();
+</script></body></html>
