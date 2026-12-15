@@ -1,0 +1,57 @@
+{
+  "id": "replace-with-stable-slug",
+  "icon": "XX",
+  "glow": "rgba(169,147,255,.14)",
+  "status": "hold",
+  "category": {
+    "fa": "دسته خدمت",
+    "en": "Service category"
+  },
+  "title": {
+    "fa": "عنوان واقعی خدمت",
+    "en": "Actual service title"
+  },
+  "shortDescription": {
+    "fa": "توضیح کوتاه و دقیق",
+    "en": "A concise, factual description"
+  },
+  "description": {
+    "fa": "شرح کامل بر اساس کد و شواهد موجود؛ موارد آزمایشی را صریحاً مشخص کنید.",
+    "en": "Describe only repository-verified capabilities; clearly mark anything experimental."
+  },
+  "statusLabel": {
+    "fa": "نیازمند بررسی",
+    "en": "Needs review"
+  },
+  "price": {
+    "heading": {
+      "fa": "قیمت",
+      "en": "Price"
+    },
+    "display": {
+      "fa": "پس از بررسی",
+      "en": "On review"
+    },
+    "note": {
+      "fa": "قیمت نهایی پس از توافق",
+      "en": "Final price after agreement"
+    }
+  },
+  "included": [
+    {
+      "fa": "قابلیت پیاده‌سازی‌شده و قابل آزمون",
+      "en": "Implemented and testable capability"
+    }
+  ],
+  "excluded": [
+    {
+      "fa": "قابلیت پیاده‌نشده یا خارج از محدوده",
+      "en": "Unimplemented or out-of-scope capability"
+    }
+  ],
+  "readiness": {
+    "fa": "پیش‌نیازها، وضعیت تست و محدودیت‌ها را مستند کنید.",
+    "en": "Document prerequisites, test status and limitations."
+  },
+  "sourceUrl": "https://github.com/OWNER/REPOSITORY/tree/main/PATH"
+}
