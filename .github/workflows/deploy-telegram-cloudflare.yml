@@ -134,7 +134,7 @@ jobs:
             exit 0
           fi
           node --input-type=module <<'NODE'
-          const base = process.env.WORKER_BASE_URL.replace(/\\/+$/, "");
+          const base = process.env.WORKER_BASE_URL.replace(/\/+$/, "");
           if (!base.startsWith("https://")) throw new Error("WORKER_BASE_URL must start with https://");
           const response = await fetch(`https://api.telegram.org/bot${process.env.ROBERT_BOT_TOKEN}/setChatMenuButton`, {
             method: "POST",
@@ -162,7 +162,7 @@ jobs:
             exit 0
           fi
           node --input-type=module <<'NODE'
-          const base = process.env.WORKER_BASE_URL.replace(/\\/+$/, "");
+          const base = process.env.WORKER_BASE_URL.replace(/\/+$/, "");
           if (!base.startsWith("https://")) throw new Error("WORKER_BASE_URL must start with https://");
           const candidates = [
             ["robert", process.env.ROBERT_BOT_TOKEN, process.env.ROBERT_WEBHOOK_SECRET, true],
