@@ -9,7 +9,7 @@ This is a **standalone, static, no-build** service catalogue for the projects in
 - `data/services.json`: service content and status records.
 - `assets/styles.css`: custom design system and responsive layout.
 - `assets/catalog.js` and `assets/service.js`: language switching and catalogue/detail rendering.
-- `templates/README.md`: reusable layout variants and authoring rules.
+- `templates/README.md`: reusable layout variants and authoring rules.\n- `templates/*.template.md`: ready-to-copy website, mobile-app, automation, design/content and maintenance/support service briefs.\n- `templates/service-record.template.json`: bilingual catalogue record starter; new records remain on hold until verified.
 
 ## Run locally
 
@@ -72,7 +72,7 @@ The JSON is stored as UTF-8. Validate it with:
 python -m json.tool service-sales/data/services.json > /dev/null
 node --check service-sales/assets/catalog.js
 node --check service-sales/assets/service.js
-node service-sales/tests/validate.mjs
+node service-sales/tests/validate.mjs\n\nGitHub Actions also runs the same checks for pull requests touching `service-sales/` and for updates to `main`.
 ```
 
 A successful local static preview is not a production deployment. Host it only after the actual domain document root and publishing permissions are confirmed.
