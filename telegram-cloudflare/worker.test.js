@@ -260,3 +260,19 @@ test("invalid webhook secrets do not consume the authenticated rate limit", asyn
   const good = await worker.fetch(updateRequest("robert", "secret-robert", { update_id: 809 }), e);
   assert.equal(good.status, 200);
 });
+
+
+test("webhook fails closed when the rate-limit store is unavailable", async () => {
+  const e = env();
+  e.DB = {
+    prepare() {
+      return {
+        bind() { return this; },
+        async first() { throw new Error("simulated D1 outage"); }
+      };
+    }
+  };
+  const response = await worker.fetch(updateRequest("robert", "secret-robert", { update_id: 910 }), e);
+  assert.equal(response.status, 503);
+  assert.equal(response.headers.get("retry-after"), "60");
+});
