@@ -1,0 +1,59 @@
+{
+  "schema_version": 1,
+  "project": "Telegram Mini App",
+  "scope": "telegram-cloudflare/mini-apps/telegram-mini-app/",
+  "reviewed_at": "2026-12-15T08:56:16+03:30",
+  "timezone": "Asia/Tehran",
+  "publishing": {
+    "enabled": false,
+    "production_status": "not_published",
+    "evidence": [],
+    "note": "A repository entry or commit is not evidence of live publication."
+  },
+  "adult_content_gate": {
+    "status": "stopped",
+    "content_ingestion_allowed": false,
+    "content_generation_allowed": false,
+    "scheduling_allowed": false,
+    "publication_allowed": false,
+    "reason": "No sufficiently reliable, jurisdiction-specific legal clearance and current official Telegram policy clearance for the intended target countries has been established.",
+    "required_clearance": [
+      "Current official Telegram Bot Terms and Mini App Terms reviewed and archived with date and applicable clauses.",
+      "Jurisdiction-by-jurisdiction legal review for every intended target country.",
+      "Documented age-assurance controls appropriate to each jurisdiction.",
+      "Rights/ownership and documented consent for every participant in each media asset.",
+      "A verified reporting, takedown, and complaint-handling process."
+    ]
+  },
+  "counts": {
+    "ready": 0,
+    "approved": 0,
+    "needs_review": 0,
+    "quarantined": 0,
+    "scheduled": 0,
+    "published_with_evidence": 0,
+    "overdue": 0
+  },
+  "items": [],
+  "review_findings": {
+    "accessible_media_files_in_scope": 0,
+    "eligible_media_files": 0,
+    "documented_publication_schedule_found": false,
+    "duplicate_publications_detected": 0,
+    "story_order_dependencies": "not_assessed_no_eligible_assets",
+    "quality_checks": {
+      "playability": "not_applicable_no_media",
+      "metadata_language_subtitles": "not_applicable_no_media",
+      "mobile_playback": "not_applicable_no_media",
+      "age_and_consent_controls": "not_verified",
+      "reporting_and_takedown": "not_verified"
+    }
+  },
+  "entry_requirements": [
+    "Every queued item must reference an existing accessible file by stable file ID and exact repository path.",
+    "Every item must include verified rights, documented consent from all participants, reliable legal-age evidence, and jurisdictional publication clearance.",
+    "Every scheduled item must use an explicitly documented editorial schedule or a date/time supplied by the user; never infer a publication time.",
+    "Every published item must include independent live-publication evidence such as a verified platform post/message identifier and URL.",
+    "Incomplete or unverified assets remain needs_review or quarantined and are never published."
+  ]
+}
