@@ -1,0 +1,40 @@
+name: Service Sales Catalogue CI
+
+on:
+  pull_request:
+    paths:
+      - "service-sales/**"
+      - ".github/workflows/service-sales.yml"
+  push:
+    branches:
+      - main
+    paths:
+      - "service-sales/**"
+      - ".github/workflows/service-sales.yml"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: service-sales-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  validate:
+    name: Validate bilingual service catalogue
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Validate catalogue JSON
+        run: node -e "const fs=require('node:fs'); const d=JSON.parse(fs.readFileSync('service-sales/data/services.json','utf8')); if(!Array.isArray(d.services)||d.services.length!==7) process.exit(1); console.log('Validated '+d.services.length+' service records')"
+      - name: Check JavaScript syntax
+        run: |
+          node --check service-sales/assets/catalog.js
+          node --check service-sales/assets/service.js
+      - name: Validate bilingual content and order disclosure
+        run: node service-sales/tests/validate.mjs
