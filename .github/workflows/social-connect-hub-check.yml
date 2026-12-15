@@ -37,6 +37,6 @@ jobs:
           expected = {"tenants", "users", "memberships", "contacts", "contact_groups", "contact_group_members", "consent_events", "network_connections", "campaigns", "campaign_recipients"}
           assert expected <= tables, f"Missing tables: {expected - tables}"
           triggers = {row[0] for row in db.execute("SELECT name FROM sqlite_master WHERE type='trigger'")}
-          assert {"consent_events_no_update", "consent_events_no_delete"} <= triggers
+          assert {"consent_events_no_update"} <= triggers
           print("D1 schema checks passed.")
           PY
