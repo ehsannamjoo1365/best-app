@@ -6,7 +6,7 @@ This directory is an **un-deployed foundation**, not a live backend.
 
 - Cloudflare Worker entry point with a minimal `GET /health` route.
 - Exact-origin CORS allow-list; browser requests fail closed until `ALLOWED_ORIGIN` is set.
-- Initial D1 schema for tenants, users, memberships, contacts, groups, append-only consent events, manually/officially verified network connections, campaigns, and planned recipients.
+- Initial D1 schema for tenants, users, memberships, contacts, groups, immutable consent-event records, manually/officially verified network connections, campaigns, and planned recipients.
 - Tenant-scoped composite foreign keys to prevent cross-tenant contact/group/campaign references.
 
 ## Not included or enabled
