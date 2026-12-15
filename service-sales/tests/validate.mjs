@@ -2,16 +2,17 @@ import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 
 const read = (path) => readFile(new URL(path, import.meta.url), "utf8");
-const [catalogHtml, detailHtml, css, catalogJs, detailJs, rawData] = await Promise.all([
+const [catalogHtml, detailHtml, css, catalogJs, detailJs, rawData, rawTemplate] = await Promise.all([
   read("../index.html"),
   read("../service.html"),
   read("../assets/styles.css"),
   read("../assets/catalog.js"),
   read("../assets/service.js"),
-  read("../data/services.json")
+  read("../data/services.json"),
+  read("../templates/service-record.template.json")
 ]);
 
-const data = JSON.parse(rawData);
+const data = JSON.parse(rawData);\nconst template = JSON.parse(rawTemplate);\nassert.ok(template.id && template.title?.fa && template.title?.en, "service record template must have a stable id placeholder and bilingual title");\nassert.ok(template.included?.length && template.excluded?.length, "service record template must include scope and exclusions");\nassert.ok(template.readiness?.fa && template.readiness?.en && template.sourceUrl.startsWith("https://"), "service record template must include readiness and source fields");
 assert.equal(data.version, 1, "catalogue schema version must be 1");
 assert.ok(Array.isArray(data.services) && data.services.length >= 1, "catalogue must contain services");
 assert.equal(new Set(data.services.map((service) => service.id)).size, data.services.length, "service IDs must be unique");
@@ -47,4 +48,4 @@ assert.ok(!detailHtml.includes('method="post"'), "no server-side order submissio
 const combinedPages = catalogHtml + detailHtml + css;
 assert.ok(!combinedPages.includes('src="https://') && !combinedPages.includes('href="https://') && !css.includes("@import"), "no external runtime assets or CDN dependencies");
 assert.ok(detailHtml.includes("ارسال خودکار و پرداخت آنلاین فعال نیست"), "page must disclose that sending and payments are not enabled");
-console.log("PASS: " + data.services.length + " services, bilingual labels, scope, disclosures and local-only enquiry behaviour.");
+console.log("PASS: " + data.services.length + " services, bilingual labels, reusable record template, scope, disclosures and local-only enquiry behaviour.");
