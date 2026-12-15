@@ -1,0 +1,13 @@
+name = "social-connect-hub-api"
+main = "src/index.js"
+compatibility_date = "2026-12-15"
+
+# Before deployment, create a D1 database and replace the placeholder ID.
+# Keep ALLOWED_ORIGIN as an exact origin (scheme + host, no path).
+[[d1_databases]]
+binding = "DB"
+database_name = "social-connect-hub-db"
+database_id = "REPLACE_WITH_D1_DATABASE_ID"
+
+[vars]
+ALLOWED_ORIGIN = "https://REPLACE_WITH_YOUR_PAGES_HOST"
