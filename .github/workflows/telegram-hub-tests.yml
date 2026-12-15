@@ -1,0 +1,29 @@
+name: Telegram Hub tests
+
+on:
+  pull_request:
+    paths:
+      - "telegram-cloudflare/**"
+      - ".github/workflows/telegram-hub-tests.yml"
+  push:
+    branches:
+      - "hardening/webhook-rate-limit-2026-12-15"
+    paths:
+      - "telegram-cloudflare/**"
+      - ".github/workflows/telegram-hub-tests.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Run Telegram Hub tests
+        run: node --test telegram-cloudflare/worker.test.js
