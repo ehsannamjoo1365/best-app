@@ -237,17 +237,17 @@ test("Mini App content queue remains empty and production publishing stays disab
 
 test("webhook rate limit allows 600 authenticated requests per bot per minute", async () => {
   const e = env();
-  const request = updateRequest("robert", "secret-robert", {
-    update_id: 707, message: { text: "/start", chat: { id: 99, type: "private" }, message_id: 1, from: { id: 123456789 } }
-  });
   const originalFetch = globalThis.fetch;
   globalThis.fetch = async () => Response.json({ ok: true, result: {} });
   try {
     for (let i = 0; i < 600; i++) {
+      const request = updateRequest("robert", "secret-robert", {
+        update_id: 707, message: { text: "/start", chat: { id: 99, type: "private" }, message_id: 1, from: { id: 123456789 } }
+      });
       const response = await worker.fetch(request, e);
       assert.equal(response.status, 200);
     }
-    const limited = await worker.fetch(request, e);
+    const limited = await worker.fetch(updateRequest("robert", "secret-robert", { update_id: 708 }), e);
     assert.equal(limited.status, 429);
     assert.equal(limited.headers.get("retry-after"), "60");
   } finally { globalThis.fetch = originalFetch; }
