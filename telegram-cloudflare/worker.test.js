@@ -1,5 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
+import { readFile } from "node:fs/promises";
 import worker from "./worker.js";
 
 function makeDb() {
@@ -207,4 +208,17 @@ test("Mini App authentication rejects missing Telegram initData", async () => {
   }), env());
   assert.equal(response.status, 401);
   assert.deepEqual(await response.json(), { ok: false, error: "telegram_auth_failed" });
+});
+
+
+test("Mini App content queue remains empty and production publishing stays disabled", async () => {
+  const raw = await readFile(new URL("./mini-apps/telegram-mini-app/content-queue.json", import.meta.url), "utf8");
+  const queue = JSON.parse(raw);
+  assert.equal(queue.schema_version, 1);
+  assert.equal(queue.product_scope, "telegram-cloudflare/mini-apps/telegram-mini-app");
+  assert.equal(queue.queue_status, "empty");
+  assert.equal(queue.production_publishing_enabled, false);
+  assert.equal(queue.policy_gate.adult_project, "stopped");
+  assert.equal(queue.policy_gate.explicit_media_allowed_in_queue, false);
+  assert.deepEqual(queue.items, []);
 });
