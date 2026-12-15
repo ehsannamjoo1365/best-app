@@ -7,7 +7,7 @@
   enter.addEventListener("click",async()=>{
     if(!checkbox.checked)return; error.textContent="";
     try{
-      const response=await fetch("/api/adult/access",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({initData:tg?.initData||"",ageConfirmed:true})});
+      const response=await fetch("/mini-app/api/adult/access",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({initData:tg?.initData||"",ageConfirmed:true})});
       if(response.status===451){gate.classList.add("hidden");geo.classList.remove("hidden");return;}
       if(!response.ok)throw new Error("Access service is not configured.");
       const result=await response.json();if(!result.allowed)throw new Error(result.message||"Access denied.");
