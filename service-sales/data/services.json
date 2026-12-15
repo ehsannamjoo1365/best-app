@@ -444,6 +444,91 @@
         "en": "Products and prices are illustrative. Until checkout, orders, inventory and server-side attribution are implemented, this must not be marketed as an operating store."
       },
       "sourceUrl": "https://github.com/ehsannamjoo1365/best-app/tree/main/affiliate-commerce"
+    },
+    {
+      "id": "telegram-market-bot-python",
+      "icon": "MB",
+      "glow": "rgba(245,202,122,.14)",
+      "status": "pilot-review",
+      "category": {
+        "fa": "ربات مستقل Python · گزارش بازار",
+        "en": "Standalone Python bot · Market reports"
+      },
+      "title": {
+        "fa": "ربات مستقل گزارش بازار AIVerse (Python)",
+        "en": "AIVerse Market Report Bot (Python)"
+      },
+      "shortDescription": {
+        "fa": "نسخه مستقل Python با SQLite و گزارش زمان‌بندی‌شده؛ نیازمند VPS یا سرویس کانتینری و تست زنده.",
+        "en": "Standalone Python version with SQLite and scheduled reports; requires a VPS/container host and live testing."
+      },
+      "description": {
+        "fa": "این ربات یک پروژه مستقل Python است؛ از طریق polling اجرا می‌شود، مقصدها را در SQLite نگه می‌دارد و گزارش‌های بازار را در دو نوبت روزانه پیش‌فرض به مقصدهای ثبت‌شده می‌فرستد. این محصول با ربات Market داخل Cloudflare Telegram Hub یکی نیست و مسیر استقرار، تنظیمات و نگهداری جداگانه دارد.",
+        "en": "This is a standalone Python project using polling, SQLite destination storage and two default daily report runs to registered destinations. It is not the Market bot inside the Cloudflare Telegram Hub; deployment, configuration and operations are separate."
+      },
+      "statusLabel": {
+        "fa": "پایلوت؛ نیازمند هاست دائمی و تست",
+        "en": "Pilot; persistent hosting and testing required"
+      },
+      "price": {
+        "heading": {
+          "fa": "قیمت",
+          "en": "Price"
+        },
+        "display": {
+          "fa": "پس از بررسی",
+          "en": "On review"
+        },
+        "note": {
+          "fa": "هاست، راه‌اندازی و پشتیبانی جداگانه توافق می‌شود",
+          "en": "Hosting, setup and support are scoped separately"
+        }
+      },
+      "included": [
+        {
+          "fa": "گزارش قیمت و تغییر ۲۴ساعته BTC، ETH، SOL، XRP، BNB، ADA و TON از CoinGecko",
+          "en": "Prices and 24-hour changes for BTC, ETH, SOL, XRP, BNB, ADA and TON from CoinGecko"
+        },
+        {
+          "fa": "شاخص‌های بازار جهانی از Yahoo Finance در صورت دسترس‌بودن",
+          "en": "Global market indices from Yahoo Finance when available"
+        },
+        {
+          "fa": "شاخص ترس و طمع از Alternative.me",
+          "en": "Fear and Greed Index from Alternative.me"
+        },
+        {
+          "fa": "زمان‌بندی پیش‌فرض گزارش ساعت ۰۹:۰۰ و ۲۰:۰۰ به وقت تهران",
+          "en": "Default report schedule at 09:00 and 20:00 Tehran time"
+        },
+        {
+          "fa": "ثبت مقصد و فرمان‌های مدیریتی /preview، /sendnow، /destinations",
+          "en": "Destination registration and admin commands /preview, /sendnow and /destinations"
+        },
+        {
+          "fa": "تحلیل متنی اختیاری با OpenAI در صورت پیکربندی کلید معتبر",
+          "en": "Optional OpenAI text commentary when a valid key is configured"
+        }
+      ],
+      "excluded": [
+        {
+          "fa": "خریدوفروش خودکار، اتصال به صرافی یا توصیه سرمایه‌گذاری",
+          "en": "Automated trading, exchange connectivity or investment advice"
+        },
+        {
+          "fa": "تضمین دسترس‌پذیری APIهای بیرونی یا تحویل دقیق در زمان مشخص",
+          "en": "Guarantees for third-party API availability or exact-time delivery"
+        },
+        {
+          "fa": "میزبانی دائمی رایگان یا زیرساخت VPS در قیمت پایه",
+          "en": "Free always-on hosting or VPS infrastructure in the base setup price"
+        }
+      ],
+      "readiness": {
+        "fa": "README این پروژه اجرای دائمی Python را روی VPS یا سرویس کانتینری لازم می‌داند؛ هاست ایستای PHP یا GitHub Pages کافی نیست. کد، تست‌ها و فایل Docker در پروژه وجود دارند، اما میزبانی زنده، توکن معتبر و ارسال واقعی در این اجرا تأیید نشده‌اند. این محصول کاملاً جدا از نسخه Cloudflare Workers است.",
+        "en": "The project README requires persistent Python execution on a VPS or container service; static PHP hosting and GitHub Pages are insufficient. Source, tests and a Dockerfile are present, but live hosting, valid bot credentials and real message delivery are not verified in this run. This product is separate from the Cloudflare Workers version."
+      },
+      "sourceUrl": "https://github.com/ehsannamjoo1365/best-app/tree/main/telegram-market-bot"
     }
   ]
 }
