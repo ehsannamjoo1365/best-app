@@ -12,7 +12,11 @@ const [catalogHtml, detailHtml, css, catalogJs, detailJs, rawData, rawTemplate] 
   read("../templates/service-record.template.json")
 ]);
 
-const data = JSON.parse(rawData);\nconst template = JSON.parse(rawTemplate);\nassert.ok(template.id && template.title?.fa && template.title?.en, "service record template must have a stable id placeholder and bilingual title");\nassert.ok(template.included?.length && template.excluded?.length, "service record template must include scope and exclusions");\nassert.ok(template.readiness?.fa && template.readiness?.en && template.sourceUrl.startsWith("https://"), "service record template must include readiness and source fields");
+const data = JSON.parse(rawData);
+const template = JSON.parse(rawTemplate);
+assert.ok(template.id && template.title?.fa && template.title?.en, "service record template must have a stable id placeholder and bilingual title");
+assert.ok(template.included?.length && template.excluded?.length, "service record template must include scope and exclusions");
+assert.ok(template.readiness?.fa && template.readiness?.en && template.sourceUrl.startsWith("https://"), "service record template must include readiness and source fields");
 assert.equal(data.version, 1, "catalogue schema version must be 1");
 assert.ok(Array.isArray(data.services) && data.services.length >= 1, "catalogue must contain services");
 assert.equal(new Set(data.services.map((service) => service.id)).size, data.services.length, "service IDs must be unique");
