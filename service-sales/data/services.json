@@ -1,0 +1,449 @@
+{
+  "version": 1,
+  "updatedAt": "2026-12-15",
+  "languageDefault": "fa",
+  "services": [
+    {
+      "id": "telegram-group-assistant",
+      "icon": "TG",
+      "glow": "rgba(115,216,230,.15)",
+      "status": "pilot-review",
+      "category": {
+        "fa": "خدمات تلگرام · ربات مدیریت گروه",
+        "en": "Telegram services · Group bot"
+      },
+      "title": {
+        "fa": "دستیار پایه مدیریت گروه تلگرام",
+        "en": "Telegram Group Assistant"
+      },
+      "shortDescription": {
+        "fa": "خوشامدگویی اعضای جدید، نمایش قوانین پایه و شناسه گفتگو؛ مناسب یک پایلوت محدود پس از تست زنده.",
+        "en": "Welcome messages for new members, basic group rules and chat ID lookup. A limited pilot after live testing."
+      },
+      "description": {
+        "fa": "ربات گروه در Telegram Hub پیام خوشامدگویی برای اعضای جدید می‌فرستد و فرمان‌های راهنما، قوانین پایه و شناسه گفتگو را ارائه می‌کند. راه‌اندازی فقط پس از تأیید استقرار Worker و تست در گروه آزمایشی قابل توافق است.",
+        "en": "The Telegram Hub group bot welcomes new members and provides help, basic rules and chat ID commands. Setup can only be agreed after Worker deployment is verified and the bot passes a test in a group."
+      },
+      "statusLabel": {
+        "fa": "پایلوت؛ مشروط به استقرار و تست",
+        "en": "Pilot; deployment and testing required"
+      },
+      "price": {
+        "heading": {
+          "fa": "پیشنهاد قیمت پایلوت",
+          "en": "Proposed pilot price"
+        },
+        "display": {
+          "fa": "۱۹ دلار",
+          "en": "$19"
+        },
+        "note": {
+          "fa": "یک‌باره؛ قیمت پیشنهادی، نه تعرفه فعال",
+          "en": "One-time proposal, not an active tariff"
+        }
+      },
+      "included": [
+        {
+          "fa": "پیام خوشامدگویی هنگام ورود اعضای جدید (در صورت دریافت رویداد تلگرام)",
+          "en": "Welcome message when Telegram delivers a new-member event"
+        },
+        {
+          "fa": "نمایش قوانین پایه با دستور /rules",
+          "en": "Display basic group rules with /rules"
+        },
+        {
+          "fa": "نمایش شناسه گفتگو با دستور /id",
+          "en": "Show the chat ID with /id"
+        },
+        {
+          "fa": "راهنمای دستورات با /help و افزودن ربات به یک گروه آزمایشی",
+          "en": "Command guide through /help and adding the bot to one test group"
+        }
+      ],
+      "excluded": [
+        {
+          "fa": "حذف خودکار اسپم، ضدلینک، فیلتر کلمات یا اخراج اعضا",
+          "en": "Automatic spam removal, anti-link filters, keyword filters or member bans"
+        },
+        {
+          "fa": "پنل مدیریت وب، گزارش تحلیلی یا اشتراک خودکار",
+          "en": "Web admin panel, analytics dashboard or automated subscriptions"
+        },
+        {
+          "fa": "تضمین عملکرد زنده پیش از استقرار و تست واقعی",
+          "en": "Live operation guarantees before deployment and real testing"
+        }
+      ],
+      "readiness": {
+        "fa": "کد و تست‌های پروژه برای فرمان‌های گروه مستند شده‌اند؛ اما وضعیت زنده Worker و ربات هنوز تأیید نشده است. سفارش در این مرحله صرفاً درخواست بررسی پایلوت است. قیمت ۱۹ دلار پیشنهاد آزمایشی است و پس از تعیین محدوده و تأیید فنی نهایی می‌شود.",
+        "en": "The repository documents the group commands and tests, but live Worker and bot operation are not yet verified. At this stage this is a request for a pilot feasibility review only. The $19 amount is an indicative proposal and requires final technical scope approval."
+      },
+      "sourceUrl": "https://github.com/ehsannamjoo1365/best-app/tree/main/telegram-cloudflare"
+    },
+    {
+      "id": "telegram-admin-announcements",
+      "icon": "↗",
+      "glow": "rgba(139,227,196,.14)",
+      "status": "pilot-review",
+      "category": {
+        "fa": "خدمات تلگرام · اعلان مدیر",
+        "en": "Telegram services · Admin announcements"
+      },
+      "title": {
+        "fa": "سرویس اعلان مدیریتی تلگرام",
+        "en": "Telegram Admin Announcements"
+      },
+      "shortDescription": {
+        "fa": "ثبت مقصدهای مجاز و ارسال دستی اعلان توسط مالک ربات؛ بدون ارسال انبوه خودکار یا کمپین زمان‌بندی‌شده.",
+        "en": "Register approved destinations and send manual owner-controlled announcements. No automated bulk campaigns or scheduled marketing."
+      },
+      "description": {
+        "fa": "ربات Robot 02 در Telegram Hub برای ثبت گروه و مقصد، فهرست‌کردن و حذف مقصد و ارسال دستی متن از سوی مالک طراحی شده است. این خدمت به گروه‌هایی محدود می‌شود که مالک ربات آن‌ها را مجاز و صریحاً ثبت کرده باشد.",
+        "en": "Robot 02 in Telegram Hub is designed to register groups and destinations, list or remove destinations, and send manual text announcements by the bot owner. Only destinations explicitly registered by the owner are in scope."
+      },
+      "statusLabel": {
+        "fa": "پایلوت؛ مشروط به استقرار و تست",
+        "en": "Pilot; deployment and testing required"
+      },
+      "price": {
+        "heading": {
+          "fa": "پیشنهاد قیمت پایلوت",
+          "en": "Proposed pilot price"
+        },
+        "display": {
+          "fa": "۲۹ دلار",
+          "en": "$29"
+        },
+        "note": {
+          "fa": "یک‌باره؛ قیمت پیشنهادی، نه تعرفه فعال",
+          "en": "One-time proposal, not an active tariff"
+        }
+      },
+      "included": [
+        {
+          "fa": "ثبت گروه با /register_here یا مقصد عددی با /addchat",
+          "en": "Register a group with /register_here or a numeric destination with /addchat"
+        },
+        {
+          "fa": "مشاهده و حذف مقصدها با /destinations و /removechat",
+          "en": "View and remove destinations with /destinations and /removechat"
+        },
+        {
+          "fa": "ارسال دستی پیام متنی مالک با /notify",
+          "en": "Manual owner-initiated text announcement with /notify"
+        },
+        {
+          "fa": "نمایش تعداد ارسال‌های موفق و ناموفق در پاسخ فرمان",
+          "en": "Show successful and failed send counts in the command response"
+        }
+      ],
+      "excluded": [
+        {
+          "fa": "ارسال تبلیغات ناخواسته یا پیام به مقصد ثبت‌نشده",
+          "en": "Unsolicited advertising or messaging unregistered destinations"
+        },
+        {
+          "fa": "زمان‌بندی کمپین، صف ارسال، گزارش تحلیلی یا پنل مشتری",
+          "en": "Campaign scheduling, send queues, analytics or a customer dashboard"
+        },
+        {
+          "fa": "تضمین رسیدن پیام در صورت نداشتن مجوز ارسال در گروه/کانال",
+          "en": "Delivery guarantees where the bot lacks permission to post"
+        }
+      ],
+      "readiness": {
+        "fa": "کد Robot 02 و تست ثبت مقصد در مخزن موجود است، اما استقرار زنده و تحویل واقعی پیام هنوز تأیید نشده است. پیش از فروش نهایی باید مالکیت مقصد، رضایت مدیر گروه، سطح دسترسی ربات و محدودیت نرخ Telegram در تست مشخص شود.",
+        "en": "Robot 02 code and destination-registration tests are present, but live deployment and real delivery are not verified. Before final sale, destination ownership, group administrator consent, bot permissions and Telegram rate behavior must be tested."
+      },
+      "sourceUrl": "https://github.com/ehsannamjoo1365/best-app/blob/main/telegram-cloudflare/worker.js"
+    },
+    {
+      "id": "telegram-market-brief",
+      "icon": "◈",
+      "glow": "rgba(245,202,122,.13)",
+      "status": "pilot-review",
+      "category": {
+        "fa": "خدمات تلگرام · گزارش بازار",
+        "en": "Telegram services · Market brief"
+      },
+      "title": {
+        "fa": "ربات گزارش بازار AIVerse",
+        "en": "AIVerse Market Brief Bot"
+      },
+      "shortDescription": {
+        "fa": "پیش‌نمایش و ارسال دستی گزارش قیمت دارایی‌ها و چند شاخص بازار؛ داده‌ها ممکن است تأخیر یا قطعی داشته باشند.",
+        "en": "Preview and manually send price summaries for selected assets and market indices. Data can be delayed or unavailable."
+      },
+      "description": {
+        "fa": "نسخه Cloudflare Hub گزارش بازار را با اتکا به CoinGecko، Alternative.me و Yahoo Finance گردآوری می‌کند؛ پیش‌نمایش و ارسال فوری به مقصدهای ثبت‌شده در کد وجود دارد. گزارش، ابزار اطلاع‌رسانی است نه سیگنال معاملاتی.",
+        "en": "The Cloudflare Hub market bot compiles data from CoinGecko, Alternative.me and Yahoo Finance. Preview and manual sending to registered destinations are implemented in code. The report is informational, not a trading signal."
+      },
+      "statusLabel": {
+        "fa": "پایلوت؛ نیازمند تست داده و زمان‌بندی",
+        "en": "Pilot; data and schedule testing required"
+      },
+      "price": {
+        "heading": {
+          "fa": "قیمت",
+          "en": "Price"
+        },
+        "display": {
+          "fa": "پس از بررسی",
+          "en": "On review"
+        },
+        "note": {
+          "fa": "محدوده و هزینه استقرار باید توافق شود",
+          "en": "Deployment scope and cost must be agreed"
+        }
+      },
+      "included": [
+        {
+          "fa": "قیمت و تغییر ۲۴ساعته چند رمزارز منتخب",
+          "en": "Prices and 24-hour changes for selected crypto assets"
+        },
+        {
+          "fa": "چند شاخص بازار جهانی، در صورت دسترس‌بودن منبع",
+          "en": "Selected global market indices when source data is available"
+        },
+        {
+          "fa": "شاخص ترس و طمع از Alternative.me",
+          "en": "Fear and Greed Index from Alternative.me"
+        },
+        {
+          "fa": "پیش‌نمایش /preview و ارسال فوری /sendnow",
+          "en": "Preview with /preview and manual send with /sendnow"
+        }
+      ],
+      "excluded": [
+        {
+          "fa": "توصیه خرید/فروش، پیش‌بینی قطعی یا تضمین صحت/تداوم داده",
+          "en": "Buy/sell advice, deterministic predictions or guaranteed data availability"
+        },
+        {
+          "fa": "اشتراک پولی، پنل تحلیل اختصاصی یا اتصال به صرافی",
+          "en": "Paid subscriptions, a bespoke analytics panel or exchange integrations"
+        },
+        {
+          "fa": "تضمین پایداری APIهای بیرونی یا تحویل در زمان دقیق",
+          "en": "Uptime guarantees for third-party APIs or guaranteed exact-time delivery"
+        }
+      ],
+      "readiness": {
+        "fa": "نسخه Worker و پروژه ربات Python دو روش استقرار متفاوت دارند و نباید با یکدیگر اشتباه شوند. این صفحه فقط گزینه گزارش بازار داخل Telegram Hub را توصیف می‌کند. پیش از فروش باید مسیر انتخابی، دریافت داده و اجرای زمان‌بندی در محیط واقعی تست شود.",
+        "en": "The Worker version and Python bot project are different deployment paths and must not be conflated. This page describes only the market report bot within Telegram Hub. The selected deployment, data retrieval and scheduled execution must be tested before sale."
+      },
+      "sourceUrl": "https://github.com/ehsannamjoo1365/best-app/tree/main/telegram-cloudflare"
+    },
+    {
+      "id": "social-growth-hub-preview",
+      "icon": "✎",
+      "glow": "rgba(115,216,230,.12)",
+      "status": "prototype",
+      "category": {
+        "fa": "نمونه اولیه · برنامه‌ریزی محتوا",
+        "en": "Prototype · Content planning"
+      },
+      "title": {
+        "fa": "پیش‌نمایش Social Growth Hub",
+        "en": "Social Growth Hub Preview"
+      },
+      "shortDescription": {
+        "fa": "برنامه‌ریزی پیش‌نویس محتوا، گروه‌بندی مخاطبان و ثبت رضایت در مرورگر؛ بدون ارسال به شبکه‌های اجتماعی.",
+        "en": "Plan content drafts, organize contacts and record consent locally. No social network sending."
+      },
+      "description": {
+        "fa": "یک نمونه اولیه مرورگری برای نوشتن پیش‌نویس محتوا، مدیریت محلی مخاطبان و گروه‌ها، ورود CSV و ثبت دستی شبکه‌های مرتبط است. داده‌ها فقط در localStorage همین مرورگر ذخیره می‌شوند.",
+        "en": "A browser-only prototype for writing content drafts, organizing contacts and groups, CSV import and manually recording connected networks. Data stays in this browser's localStorage."
+      },
+      "statusLabel": {
+        "fa": "صرفاً پیش‌نمایش؛ آماده فروش عملیاتی نیست",
+        "en": "Preview only; not ready for operational sale"
+      },
+      "price": {
+        "heading": {
+          "fa": "وضعیت تجاری",
+          "en": "Commercial status"
+        },
+        "display": {
+          "fa": "نمونه اولیه",
+          "en": "Prototype"
+        },
+        "note": {
+          "fa": "سفارش عملیاتی پذیرفته نمی‌شود",
+          "en": "No operational orders accepted"
+        }
+      },
+      "included": [
+        {
+          "fa": "ساخت و نگهداری پیش‌نویس محلی محتوا",
+          "en": "Create and store local content drafts"
+        },
+        {
+          "fa": "مدیریت دستی مخاطبان، گروه‌ها و ورود CSV",
+          "en": "Manual contact and group management with CSV import"
+        },
+        {
+          "fa": "ثبت دستی شبکه‌های مرتبط و رضایت مخاطب",
+          "en": "Manually record network labels and recipient consent"
+        }
+      ],
+      "excluded": [
+        {
+          "fa": "OAuth، اتصال API رسمی یا کشف خودکار شبکه‌های مخاطب",
+          "en": "OAuth, official API integrations or automatic account discovery"
+        },
+        {
+          "fa": "ارسال، زمان‌بندی، صف، تحویل یا گزارش رسید پیام",
+          "en": "Sending, scheduling, queues, delivery or message receipts"
+        },
+        {
+          "fa": "ذخیره‌سازی سرور، همگام‌سازی و رمزنگاری داده‌ها",
+          "en": "Server storage, synchronization or encrypted data storage"
+        }
+      ],
+      "readiness": {
+        "fa": "این پروژه نمونه اولیه سمت مرورگر است. دکمه ذخیره فقط پیش‌نویس محلی ایجاد می‌کند؛ هیچ پیام یا کمپینی ارسال نمی‌شود. داده حساس یا اطلاعات محرمانه در آن وارد نکنید.",
+        "en": "This is a browser-only prototype. Save creates a local draft only; no message or campaign is sent. Do not enter sensitive or confidential data."
+      },
+      "sourceUrl": "https://github.com/ehsannamjoo1365/best-app/tree/main/social-growth-platform"
+    },
+    {
+      "id": "social-ai-hub-review",
+      "icon": "AI",
+      "glow": "rgba(169,147,255,.12)",
+      "status": "hold",
+      "category": {
+        "fa": "MVP · مدیریت شبکه اجتماعی",
+        "en": "MVP · Social management"
+      },
+      "title": {
+        "fa": "بررسی MVP شبکه‌های اجتماعی",
+        "en": "Social AI Hub MVP Review"
+      },
+      "shortDescription": {
+        "fa": "نسخه MVP مبتنی بر PHP و MySQL؛ اتصال شبکه‌ها، انتشار واقعی و پرداخت هنوز پیاده‌سازی نشده‌اند.",
+        "en": "PHP and MySQL MVP. Social connections, live publishing and payments are not implemented."
+      },
+      "description": {
+        "fa": "این محصول در وضعیت MVP است و برای ارزیابی، بررسی فنی یا برنامه‌ریزی توسعه قابل ارائه است؛ نباید به‌عنوان پلتفرم کامل مدیریت شبکه اجتماعی فروخته شود.",
+        "en": "This product is at MVP stage and may be offered for evaluation, technical review or development planning, not as a complete social media management platform."
+      },
+      "statusLabel": {
+        "fa": "فعلاً فروش عملیاتی متوقف",
+        "en": "Operational sales on hold"
+      },
+      "price": {
+        "heading": {
+          "fa": "وضعیت تجاری",
+          "en": "Commercial status"
+        },
+        "display": {
+          "fa": "نیازمند ارزیابی",
+          "en": "Assessment only"
+        },
+        "note": {
+          "fa": "تعرفه یا سفارش فعال ندارد",
+          "en": "No active pricing or order"
+        }
+      },
+      "included": [
+        {
+          "fa": "پروژه MVP با PHP 8.x و MySQL",
+          "en": "MVP project using PHP 8.x and MySQL"
+        },
+        {
+          "fa": "رابط واکنش‌گرا با پشتیبانی RTL/PWA در محدوده موجود",
+          "en": "Responsive RTL/PWA-oriented interface within the existing implementation"
+        }
+      ],
+      "excluded": [
+        {
+          "fa": "اتصال OAuth و انتشار/زمان‌بندی واقعی در شبکه‌ها",
+          "en": "OAuth and real social publishing or scheduling"
+        },
+        {
+          "fa": "پرداخت، اشتراک، صورتحساب و ردیابی درآمد",
+          "en": "Payments, subscriptions, invoicing and revenue tracking"
+        },
+        {
+          "fa": "آمادگی تولید یا ممیزی امنیتی مستقل",
+          "en": "Production readiness or independent security audit"
+        }
+      ],
+      "readiness": {
+        "fa": "README پروژه به‌صراحت آن را MVP و نه SaaS آماده تولید معرفی می‌کند. پاسخ‌های AI نیز به کلید معتبر سمت سرور نیاز دارند. فعلاً فقط ارزیابی یا برنامه‌ریزی توسعه قابل پیشنهاد است.",
+        "en": "The project README explicitly describes an MVP, not production-ready SaaS. AI replies also require a valid server-side API key. Only assessment or development planning may be proposed at this stage."
+      },
+      "sourceUrl": "https://github.com/ehsannamjoo1365/best-app/tree/main/social-ai-hub"
+    },
+    {
+      "id": "partner-commerce-prototype",
+      "icon": "◇",
+      "glow": "rgba(245,202,122,.1)",
+      "status": "hold",
+      "category": {
+        "fa": "نمونه اولیه · فروشگاه و همکاری در فروش",
+        "en": "Prototype · Store and affiliate"
+      },
+      "title": {
+        "fa": "نمونه اولیه Partner Commerce",
+        "en": "Partner Commerce Prototype"
+      },
+      "shortDescription": {
+        "fa": "کاتالوگ نمونه و لینک ارجاع محلی؛ موجودی، سفارش، پرداخت و کمیسیون واقعی وجود ندارد.",
+        "en": "Sample catalogue and local referral links only. No real inventory, orders, checkout or commissions."
+      },
+      "description": {
+        "fa": "این پروژه فقط برای نمایش نمونه کاتالوگ و گردش کار ابتدایی لینک ارجاع قابل بررسی است. هیچ خرید یا کمیسیون قابل پرداختی در نسخه فعلی ثبت نمی‌شود.",
+        "en": "This project currently demonstrates a sample catalogue and a basic local referral-link flow. The current version does not record real purchases or payable commissions."
+      },
+      "statusLabel": {
+        "fa": "فعلاً فروش عملیاتی متوقف",
+        "en": "Operational sales on hold"
+      },
+      "price": {
+        "heading": {
+          "fa": "وضعیت تجاری",
+          "en": "Commercial status"
+        },
+        "display": {
+          "fa": "نمونه اولیه",
+          "en": "Prototype"
+        },
+        "note": {
+          "fa": "فروش و سفارش واقعی فعال نیست",
+          "en": "Real sales and orders are not enabled"
+        }
+      },
+      "included": [
+        {
+          "fa": "کاتالوگ نمونه فارسی و راست‌چین",
+          "en": "Sample Persian RTL catalogue"
+        },
+        {
+          "fa": "نمونه لینک ارجاع محلی برای محصول و شریک",
+          "en": "Local referral-link prototype per product and partner"
+        }
+      ],
+      "excluded": [
+        {
+          "fa": "موجودی واقعی، سبد خرید، تسویه و درگاه پرداخت",
+          "en": "Real inventory, cart, checkout and payment gateway"
+        },
+        {
+          "fa": "ثبت سمت سرور سفارش و انتساب فروش",
+          "en": "Server-side order and attribution records"
+        },
+        {
+          "fa": "دفتر کمیسیون، پرداخت همکار و حساب فروشنده",
+          "en": "Commission ledger, partner payouts and seller accounts"
+        }
+      ],
+      "readiness": {
+        "fa": "قیمت‌ها و محصولات نمونه هستند. تا زمان تکمیل پرداخت، سفارش، موجودی و انتساب سمت سرور، محصول نباید به‌عنوان فروشگاه فعال معرفی شود.",
+        "en": "Products and prices are illustrative. Until checkout, orders, inventory and server-side attribution are implemented, this must not be marketed as an operating store."
+      },
+      "sourceUrl": "https://github.com/ehsannamjoo1365/best-app/tree/main/affiliate-commerce"
+    }
+  ]
+}
