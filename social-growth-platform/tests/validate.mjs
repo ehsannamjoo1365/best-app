@@ -20,7 +20,7 @@ assert.ok(source.includes("const legacyKey='sgh_posts_v1'"), 'existing Social Gr
 assert.ok(html.includes('id="assistant"'), 'existing assistant panel remains present');
 assert.ok(html.includes('id="content"'), 'content planner tab remains present');
 assert.ok(!/fetch\s*\(/.test(source), 'MVP does not perform network sends');
-assert.ok(!html.includes(String.raw`\\n#assistant`), 'CSS does not contain a literal escaped newline');
+assert.ok(!html.includes(String.raw`\n#assistant`), 'CSS does not contain a literal escaped newline');
 
 function extractFunction(text, declaration) {
   const start = text.indexOf(declaration);
