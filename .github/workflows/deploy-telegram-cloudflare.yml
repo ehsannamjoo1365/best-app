@@ -9,7 +9,6 @@ on:
       - 'telegram-cloudflare/package.json'
       - 'telegram-cloudflare/package-lock.json'
       - 'telegram-cloudflare/mini-apps/telegram-mini-app/public/**'
-      - '.github/workflows/deploy-telegram-cloudflare.yml'
   workflow_dispatch:
 
 jobs:
