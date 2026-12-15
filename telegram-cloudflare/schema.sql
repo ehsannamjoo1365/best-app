@@ -15,3 +15,12 @@ CREATE TABLE IF NOT EXISTS processed_updates (
 );
 
 CREATE INDEX IF NOT EXISTS idx_processed_updates_time ON processed_updates(processed_at);
+
+
+-- Fixed-window request counters for authenticated Telegram webhook traffic.
+CREATE TABLE IF NOT EXISTS webhook_rate_limits (
+  bot_id TEXT NOT NULL,
+  window_start INTEGER NOT NULL,
+  request_count INTEGER NOT NULL DEFAULT 0 CHECK (request_count >= 0),
+  PRIMARY KEY (bot_id, window_start)
+);
