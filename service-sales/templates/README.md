@@ -29,3 +29,22 @@ Use only when inventory, checkout, orders, payments, attribution, refunds and se
 ## Required content contract
 
 Each service entry must contain a title, plain-language description, status label, included scope, exclusions, readiness caveat, source link and price state. Remove sections that lack evidence rather than filling them with invented metrics, testimonials or benefits.
+
+
+## Ready-to-copy service-type starters
+
+The following files are reusable authoring templates, not active catalogue offers. Copy a template, replace every placeholder, verify each statement against the relevant project, and only then add a reviewed record to `data/services.json`.
+
+- `service-record.template.json`: bilingual catalogue record starter with status, scope, exclusions, readiness and source fields.
+- `website-service.template.md`: landing pages, company websites, catalogues and store builds.
+- `mobile-app.template.md`: web, PWA, Android and iOS app scopes.
+- `automation-integration.template.md`: bots, workflow automation, API and webhook integrations.
+- `design-content.template.md`: graphics, brand assets, social content and creative production.
+- `maintenance-support.template.md`: recurring technical support and maintenance.
+
+Keep these additional rules:
+- A template is not proof that the service exists or is ready to sell.
+- Set new catalogue records to `hold` until implementation and readiness evidence are reviewed.
+- Separate setup fees, recurring fees, third-party costs and customer-owned infrastructure.
+- Do not request or store API tokens, passwords, private keys or seed phrases in the catalogue.
+- Never invent testimonials, delivery dates, customer logos, metrics or uptime claims.
