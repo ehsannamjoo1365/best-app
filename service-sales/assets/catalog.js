@@ -3,10 +3,12 @@ const i18n = {
   ,en:{navServices:"Services",navProcess:"How it works",eyebrow:"Digital services, clearly scoped",heroTitle:"From idea to delivery;",heroTitle2:"Clearly scoped, step by step.",heroLead:"Explore services and software prototypes with honest feature lists, clear limitations and a traceable enquiry process.",browseServices:"Explore services",howItWorks:"How it works",trust1:"Clear scope and limitations",trust2:"No claims for unfinished features",visualCore:"The right service",visualCore2:"for a real need",visualCard1:"Scope review",visualCard2:"Test & handover",catalogEyebrow:"Service catalogue",catalogTitle:"Services and products",catalogSubtitle:"Readiness is shown on every item. A prototype is never presented as a production-ready service.",legendPilot:"Pilot after testing",legendPreview:"Prototype preview only",legendHold:"Not accepting orders yet",loading:"Loading services…",processEyebrow:"Working process",processTitle:"From enquiry to handover",processSubtitle:"This page does not process payments or deploy services. Scope and technical readiness are checked first.",step1Title:"Share your need",step1Text:"Choose a service and describe your goal.",step2Title:"Feasibility review",step2Text:"Access, limitations and technical readiness are checked.",step3Title:"Clear agreement",step3Text:"Price, schedule, deliverables and exclusions are agreed.",step4Title:"Test and handover",step4Text:"Delivery follows repeatable testing and customer acceptance.",closingEyebrow:"Get started",closingTitle:"Which service matches your need?",closingText:"Choose a service and prepare an initial enquiry. The form only creates text; it does not send anything.",closingButton:"Choose a service",footerNote:"Demonstration service catalogue; live readiness is verified separately for each product.",details:"Scope and details",from:"Pilot proposal",quote:"After review",preview:"View details"}
 };
 const escapeHTML = value => String(value ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-let currentLanguage = localStorage.getItem("service-sales-language") || "fa";
+function readSavedLanguage(){try{return localStorage.getItem("service-sales-language")||"fa";}catch{return "fa";}}
+function saveLanguage(value){try{localStorage.setItem("service-sales-language",value);}catch{}}
+let currentLanguage = readSavedLanguage();
 function setLanguage(lang){
   currentLanguage = lang;
-  localStorage.setItem("service-sales-language",lang);
+  saveLanguage(lang);
   document.documentElement.lang = lang;
   document.documentElement.dir = lang === "fa" ? "rtl" : "ltr";
   document.querySelectorAll("[data-i18n]").forEach(el => {const key=el.dataset.i18n;if(i18n[lang][key])el.textContent=i18n[lang][key];});
