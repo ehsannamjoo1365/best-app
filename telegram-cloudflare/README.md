@@ -70,3 +70,7 @@ curl -X POST "https://api.telegram.org/bot${ROBERT_BOT_TOKEN}/setWebhook" \
 
 
 **حداقل Secrets لازم برای استقرار Mini App:** `CLOUDFLARE_API_TOKEN` و `ROBERT_BOT_TOKEN`. مقدار `ROBERT_WEBHOOK_SECRET` به‌طور خودکار تولید می‌شود؛ ربات‌های دیگر و شناسه مالک اختیاری‌اند.
+
+## Service sales page (not a live deployment)
+
+The Telegram Hub service descriptions and reusable order-enquiry page are in [`../service-sales/`](../service-sales/). The Group and Admin Announcement offers are **pilot-review only** until the Worker, bot credentials, Telegram permissions and real message delivery are tested. The page's enquiry form only copies text; it does not create an order or accept payment.
