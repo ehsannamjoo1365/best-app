@@ -5,7 +5,10 @@ on:
     paths:
       - 'telegram-cloudflare/worker.js'
       - 'telegram-cloudflare/wrangler.jsonc'
-      - 'telegram-cloudflare/mini-apps/telegram-mini-app/**'
+      - 'telegram-cloudflare/schema.sql'
+      - 'telegram-cloudflare/package.json'
+      - 'telegram-cloudflare/package-lock.json'
+      - 'telegram-cloudflare/mini-apps/telegram-mini-app/public/**'
       - '.github/workflows/deploy-telegram-cloudflare.yml'
   workflow_dispatch:
 
@@ -160,7 +163,7 @@ jobs:
             exit 0
           fi
           node --input-type=module <<'NODE'
-          const base = process.env.WORKER_BASE_URL.replace(/\/+$/, "");
+          const base = process.env.WORKER_BASE_URL.replace(/\\/+$/, "");
           if (!base.startsWith("https://")) throw new Error("WORKER_BASE_URL must start with https://");
           const candidates = [
             ["robert", process.env.ROBERT_BOT_TOKEN, process.env.ROBERT_WEBHOOK_SECRET, true],
