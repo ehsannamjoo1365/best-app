@@ -7,8 +7,10 @@ on:
     paths:
       - 'telegram-cloudflare/worker.js'
       - 'telegram-cloudflare/wrangler.jsonc'
-      - 'telegram-cloudflare/mini-apps/telegram-mini-app/**'
-      - '.github/workflows/deploy-telegram-cloudflare.yml'
+      - 'telegram-cloudflare/schema.sql'
+      - 'telegram-cloudflare/package.json'
+      - 'telegram-cloudflare/package-lock.json'
+      - 'telegram-cloudflare/mini-apps/telegram-mini-app/public/**'
   workflow_dispatch:
 
 jobs:
