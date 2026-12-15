@@ -56,3 +56,10 @@ This is a front-end prototype only. It is not a production messaging service and
 ## Service preview page
 
 The current browser-only capabilities and explicit non-implemented items are described in [`../service-sales/service.html?id=social-growth-hub-preview`](../service-sales/service.html?id=social-growth-hub-preview). This is a prototype preview only: it does not send, schedule or deliver social messages.
+
+
+## Cloudflare backend foundation (not deployed)
+
+A separate Worker/D1 foundation now lives in [`worker/`](worker/README.md). It contains a fail-closed health-only Worker and a tenant-scoped initial D1 schema. It does **not** add login, API writes, provider connections, scheduling, or message delivery. The browser MVP remains local-only until authentication, authorization, consent enforcement, and provider-specific official API adapters are implemented and reviewed.
+
+Do not deploy the scaffold as a production messaging API. Do not enable billing, paid plans, or auto-reload. See [Worker setup and limitations](worker/README.md).
