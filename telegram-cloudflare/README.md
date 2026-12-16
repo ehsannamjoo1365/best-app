@@ -64,7 +64,7 @@ curl -X POST "https://api.telegram.org/bot${ROBERT_BOT_TOKEN}/setWebhook" \
 - رابط مینی‌اپ در `mini-apps/telegram-mini-app/public/` قرار دارد و از مسیر `/mini-app/` روی همان Worker ارائه می‌شود.
 - API احراز هویت `POST /mini-app/api/auth` داده خام Telegram `initData` را با HMAC سمت سرور بررسی می‌کند؛ توکن ربات به مرورگر ارسال نمی‌شود.
 - پس از استقرار، دامنه Worker را در BotFather برای Web App ثبت کن (دستور `/setdomain`) تا Telegram اجازه بازکردن مینی‌اپ را بدهد.
-- دکمه منوی ربات Robert در صورت شناسایی URL عمومی Worker به‌صورت خودکار تنظیم می‌شود.
+- برای جلوگیری از تغییر ناخواسته منوی ربات Robert، تنظیم دکمه Mini App به‌صورت پیش‌فرض غیرفعال است؛ فقط اگر Secret با نام `ENABLE_MINI_APP_MENU` و مقدار دقیق `true` در GitHub Actions تعریف شود، پس از استقرار دکمه منو به Mini App متصل می‌شود.
 - اتصال حساب‌های شبکه اجتماعی، انتشار زمان‌بندی‌شده، همگام‌سازی داده‌های وب‌اپ و پرداخت هنوز در این نسخه فعال نیستند.
 - Worker جدید با نام `ehsan-telegram-hub` ساخته می‌شود؛ Worker موجود `esi3729` عمداً تغییر داده یا حذف نمی‌شود.
 
