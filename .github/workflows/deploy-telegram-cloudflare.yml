@@ -128,10 +128,15 @@ jobs:
             echo "Could not detect a workers.dev URL; set WORKER_BASE_URL as a GitHub Actions secret."
           fi
 
-      - name: Set Robert Mini App menu button (when base URL is configured)
+      - name: Set Robert Mini App menu button (explicit opt-in only)
         env:
           ROBERT_BOT_TOKEN: ${{ secrets.ROBERT_BOT_TOKEN }}
+          ENABLE_MINI_APP_MENU: ${{ secrets.ENABLE_MINI_APP_MENU }}
         run: |
+          if [ "${ENABLE_MINI_APP_MENU:-}" != "true" ]; then
+            echo "Mini App menu button update skipped; set ENABLE_MINI_APP_MENU=true to opt in."
+            exit 0
+          fi
           if [ -z "${WORKER_BASE_URL:-}" ]; then
             echo "WORKER_BASE_URL is not set; Mini App menu button was not changed."
             exit 0
