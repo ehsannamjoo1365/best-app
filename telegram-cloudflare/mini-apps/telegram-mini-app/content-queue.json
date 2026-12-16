@@ -3,7 +3,7 @@
   "product_scope": "telegram-cloudflare/mini-apps/telegram-mini-app",
   "queue_status": "empty",
   "production_publishing_enabled": false,
-  "last_reviewed_at": "2026-12-14T22:24:06.934Z",
+  "last_reviewed_at": "2026-12-16T05:15:00Z",
   "policy_gate": {
     "adult_project": "stopped",
     "reason": "No verified legal and Telegram-policy clearance for target jurisdictions; no verified age-assurance, consent, rights, moderation, reporting, or takedown evidence.",
@@ -28,5 +28,25 @@
   "duplicate_policy": "Deduplicate by immutable file identifier and content checksum before scheduling.",
   "sequence_policy": "Preserve explicit episode order and declared dependencies; do not infer missing sequence data.",
   "publication_policy": "A queue entry or Git commit is not a live publication. Production publishing remains disabled until independent product, legal, security, and platform checks pass.",
-  "items": []
+  "items": [],
+  "review_log": [
+    {
+      "reviewed_at": "2026-12-16T05:15:00Z",
+      "scope": "telegram-cloudflare/mini-apps/telegram-mini-app",
+      "result": "no_eligible_media_found",
+      "repository_media_files_discovered": 0,
+      "ready": 0,
+      "verified": 0,
+      "needs_review": 0,
+      "scheduled": 0,
+      "actually_published": 0,
+      "overdue": 0,
+      "blockers": [
+        "No accessible media assets with documented rights, participant consent, and age verification were found in the target Mini App directory.",
+        "No documented content calendar or user-specified publication timestamps are available.",
+        "Adult-content project remains stopped pending jurisdiction-specific legal review and explicit Telegram policy clearance.",
+        "Production publishing remains disabled; no independent Mini App production release evidence is available."
+      ]
+    }
+  ]
 }
