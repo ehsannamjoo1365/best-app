@@ -39,7 +39,7 @@ The catalogue describes repository-level capabilities; it does not claim that an
 
 - The enquiry form **only copies a request message into the visitor's clipboard**. It does not submit to a server, email, Telegram, CRM or database.
 - No payment provider, checkout, order database, analytics tracker or customer account is included.
-- A public contact URL has intentionally not been guessed or embedded. Configure a verified business contact channel before public launch.
+- The verified public contact channel is Telegram `@hayperdigitalearmin` (`https://t.me/hayperdigitalearmin`). The service detail page displays this link and includes it in copied enquiry text. The enquiry form still does not send messages automatically.
 - Before accepting payment for a Telegram service, deploy and test the selected Worker and bot, verify Telegram permissions, validate destination ownership/consent, and define support terms.
 - Do not market the prototypes as connected social-network automation, paid SaaS or a real online store.
 
